@@ -1,7 +1,7 @@
 // Copyright (c) 2024 fruit-bat.
 
-// Trading: our ship and what it carries, the market at the station, made
-// as in Ian Bell's Text Elite, and the equipment for sale.
+// Trading: our ship and what it carries, the market at the station, and
+// the equipment for sale.
 #pragma once
 
 #include "galaxy.h"
@@ -49,7 +49,7 @@ typedef struct {
 	bool targeting;      // whether we have a targeting computer
 	bool cabin;          // whether we have a passenger cabin, for a companion
 	StorySave_t story;   // the stories, and who flies with us
-	uint32_t hull;       // the type of ship we fly, from the shipyard; 0 a Cobra Mk III
+	uint32_t hull;       // the type of ship we fly, from the shipyard; 0 a Wildcat
 } Commander_t;
 
 extern Commander_t cmdr;
@@ -57,7 +57,7 @@ extern Commander_t cmdr;
 // The most missiles any ship carries, as the dashboard shows
 #define MISSILES_MAX 4
 
-// A type of ship from the shipyard: how it flies, beside a Cobra Mk III,
+// A type of ship from the shipyard: how it flies, beside a Wildcat,
 // and what it carries
 typedef struct {
 	const char* name;   // as its model is named
@@ -93,7 +93,7 @@ void trade_draw_equipment(const GalaxySystem_t* sys);
 const char* trade_shipyard_input(uint8_t pressed, const GalaxySystem_t* sys);
 const Hull_t* trade_draw_shipyard(const GalaxySystem_t* sys);
 // A canister picked up: a good at random into the hold, returning its name,
-// or that the hold is full; from a Thargon, alien items
+// or that the hold is full; from a Pup, alien items
 const char* trade_scoop(bool alien);
 // What is in the hold, with the fuel and cash
 void trade_draw_inventory(void);

@@ -26,7 +26,7 @@ uint32_t story_host_galaxy(void) { return 0; }
 uint32_t story_host_here(void) { return _here; }
 bool story_host_has_cabin(void) { return _cabin; }
 uint32_t story_host_cash(void) { return _cash; }
-// A Cobra's hold, less the cabin and what the stories put there
+// A Wildcat's hold, less the cabin and what the stories put there
 uint32_t story_host_room(void) { return 20 - (_cabin ? 5 : 0) - story_item_tonnes(); }
 bool story_host_fitted(uint32_t kit) { return kit == KIT_TARGETING && _targeting; }
 
@@ -96,11 +96,11 @@ static const char* item_name(uint32_t item) {
 
 static const char* flag_name(uint32_t f) {
 	switch (f) {
-		case STORY_FLAG_THARGOID_FRIEND: return "THARGOID FRIEND";
+		case STORY_FLAG_HOUND_FRIEND: return "HOUND FRIEND";
 		case STORY_FLAG_PIRATE_FRIEND: return "PIRATE FRIEND";
 		case STORY_FLAG_CAT: return "CAT";
 		case STORY_FLAG_MEDAL: return "MEDAL";
-		case STORY_FLAG_SOLD_THARGOID: return "SOLD THARGOID";
+		case STORY_FLAG_SOLD_HOUND: return "SOLD HOUND";
 		case STORY_FLAG_CAPTAIN_FRIEND: return "CAPTAIN FRIEND";
 		default: return "?";
 	}

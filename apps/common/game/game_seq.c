@@ -179,6 +179,18 @@ void game_seq_sound_stop(uint32_t id) {
 	UNLOCK();
 }
 
+void game_seq_sounds_cut(void) {
+	LOCK();
+	for (uint32_t i = 0; i < SOUNDS; ++i) {
+		Sound_t* c = &_sounds[i];
+		const uint8_t ch = (uint8_t)(SOUND_CHANNEL + i);
+		send(CONTROL | ch, CC_SOUND_OFF, 0);
+		send(CONTROL | ch, CC_NOTES_OFF, 0);
+		c->s = NULL;
+	}
+	UNLOCK();
+}
+
 bool game_seq_sound_playing(uint32_t id) {
 	LOCK();
 	const bool playing = sound_of(id) != NULL;

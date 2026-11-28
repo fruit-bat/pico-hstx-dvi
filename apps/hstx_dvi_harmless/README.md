@@ -1,14 +1,14 @@
 # Harmless
 
-A game in the style of Elite, named after the rating every commander starts with, drawn in 3D with sprites, from the wireframe test. So far you can launch from the space station at Lave,
+A game in the style of Elite, named after the rating every commander starts with, drawn in 3D with sprites, from the wireframe test. So far you can launch from the space station at Vikexa,
 fly about, look at the charts of the galaxy and the data on its systems, jump to other systems through hyperspace, fight pirates, dock again, and trade.
 
 <p>
-  <img src="images/title.png" width="49%" alt="The title, with a Cobra Mk III turning">
+  <img src="images/title.png" width="49%" alt="The title, with a Wildcat turning">
   <img src="images/parade.png" width="49%" alt="Between games, the ships fly by the sun">
 </p>
 <p>
-  <img src="images/targeting.png" width="49%" alt="The targeting computer locked on a Sidewinder, with its bounty, by the station">
+  <img src="images/targeting.png" width="49%" alt="The targeting computer locked on a Kit, with its bounty, by the station">
   <img src="images/hyperspace.png" width="49%" alt="The hyperspace countdown, in the overdrive">
 </p>
 <p>
@@ -16,13 +16,13 @@ fly about, look at the charts of the galaxy and the data on its systems, jump to
   <img src="images/log.png" width="49%" alt="The ship's log, with the story so far and who is aboard">
 </p>
 <p>
-  <img src="images/shipyard.png" width="49%" alt="The shipyard, with an Anaconda turning beside the list">
-  <img src="images/chart.png" width="49%" alt="The short range chart round Lave">
+  <img src="images/shipyard.png" width="49%" alt="The shipyard, with a Sabretooth turning beside the list">
+  <img src="images/chart.png" width="49%" alt="The short range chart round Vikexa">
 </p>
 
 ## Between games
 
-The title, with a Cobra Mk III turning, then the galactic chart, the short range chart, the data on the systems nearest us,
+The title, with a Wildcat turning, then the galactic chart, the short range chart, the data on the systems nearest us,
 and every type of ship flying round a space station, the next galaxy each time round. Fire begins a game, and start shows the options.
 
 ## Docking
@@ -33,7 +33,7 @@ the station spins, so roll to match it. Touching the station any other way, or t
 Close in front of the slot, squares hang in space to guide you in, turning with the station, green when you are lined up
 and amber when not. They are always drawn as wireframes.
 
-Systems of tech level 10 or more have a dodecahedron station, as in the original, as big as the Coriolis station,
+Systems of tech level 10 or more have a Yarn Ball station, a dodecahedron, as big as the Spool station,
 with the slot in the middle of its front face; it is docked with in the same way. The data on a system shows its station,
 and the parade on the title shows each in turn.
 
@@ -71,29 +71,29 @@ Sold from tech level 10, it takes you to the next of the eight galaxies, and aft
 On the galactic chart, B held with fire (Y with B on a SNES pad) starts a countdown of 10 seconds, as for a jump; it needs no fuel,
 and you arrive at the system nearest where you were on the chart. It is used up, and can be bought again.
 
-## Witchspace and the Thargoids
+## Witchspace and the Hounds
 
 About one jump in 40 goes wrong, as in the original, and leaves you in witchspace, halfway to where you were going,
 with the fuel for the whole jump spent. There is no planet, sun or station, so no docking, scooping or compass,
-and the specks of dust go past in every colour, so you can tell where you are. Two or three Thargoids come for you.
-Each launches up to four Thargons, small fast drones that weave, which go dead and drift when their Thargoid is destroyed.
-A destroyed Thargon may leave a canister of alien items, always if it was dead. Thargoids and Thargons bring a bounty.
-The charts are centred on where you are, and the only way out is a jump from there, so the Thargoids must be beaten,
+and the specks of dust go past in every colour, so you can tell where you are. Two or three Hounds come for you.
+Each launches up to four Pups, small fast drones that weave, which go dead and drift when their Hound is destroyed.
+A destroyed Pup may leave a canister of alien items, always if it was dead. Hounds and Pups bring a bounty.
+The charts are centred on where you are, and the only way out is a jump from there, so the Hounds must be beaten,
 or left behind, as they mass lock you. An escape pod brings you in to the system you were going to.
-Now and then a Thargoid turns up in an ordinary system too.
+Now and then a Hound turns up in an ordinary system too.
 
 ## Trading
 
 Docked, select also shows the market, the equipment for sale and the shipyard. In the market, up and down pick a good,
 right buys and left sells, held to go on. The goods, and how their prices and how many are for sale depend on the economy,
-moved a little each time we arrive, are as in Ian Bell's Text Elite. Goods sold by the tonne fill the hold, of 20 tonnes in a Cobra Mk III;
+moved a little each time we arrive, work as in Elite, with our own goods and numbers. Goods sold by the tonne fill the hold, of 20 tonnes in a Wildcat;
 gold, platinum and gem-stones take no room. The equipment for sale depends on the tech level:
-fuel, missiles, a large cargo bay (35 tonnes in a Cobra), the ECM, fuel scoops, an escape pod, an energy bomb, a targeting computer, a docking computer, a galactic hyperdrive, and pulse, beam and military lasers, the last two of which fire all the time.
+fuel, missiles, a large cargo bay (35 tonnes in a Wildcat), the ECM, fuel scoops, an escape pod, an energy bomb, a targeting computer, a docking computer, a galactic hyperdrive, and pulse, beam and military lasers, the last two of which fire all the time.
 A laser can go at the front, rear, left or right, chosen with left and right, in place of a lesser one there.
 Like Commander Jameson you start with 100 credits, a pulse laser, three missiles and no ECM.
 
-The shipyard sells other ships, more of them the higher the tech level, from an Adder to an Anaconda, with the one
-picked turning beside the list. Each goes and turns faster or slower than a Cobra Mk III, has shields that take more
+The shipyard sells other ships, more of them the higher the tech level, from a Tabby to a Sabretooth, with the one
+picked turning beside the list. Each goes and turns faster or slower than a Wildcat, has shields that take more
 or less, and carries more or less cargo and as many as four missiles. Fire twice buys one, trading in ours for three
 quarters of its price; the equipment comes too, a large cargo bay as the new ship's, and as many missiles as it carries,
 but the cargo must fit. ALL SHIPS in the options puts every ship on sale, for trying them out.
@@ -129,28 +129,28 @@ The other ships are traders going about their business, pirates that come for yo
 and the police, who come for you if you destroy anyone but a pirate. Anyone shot at shoots back, or runs if it is a trader badly hurt.
 A ship coming at you breaks off in time to miss you, sooner the faster you are closing, turning across your way.
 
-Shoot at the station and it turns on you: it launches four Vipers after you, one after another out of the slot,
+Shoot at the station and it turns on you: it launches four Tomcats after you, one after another out of the slot,
 fires its guns at you from up to 12000 away, and keeps its doors shut, so trying to dock is the end of you,
 and the docking computer refuses. You are an offender. It lasts until you leave the system, or escape in the pod.
 Each type of ship has a character, loosely after the original:
 
-- Light fighters, the Sidewinder, Gecko and Worm, are fast and weave as they come, small and hard to hit, but fragile and weak.
-- The Mamba, Krait, Adder and Cobra Mk I are all-rounders.
-- The Asp Mk II and Fer-de-Lance are heavy fighters: fast, tough and hard hitting, for a big bounty.
-- The Python, Boa and Anaconda are slow and turn badly, but are tough, hit hard from further off than the rest and keep their distance,
+- Light fighters, the Kit, Moggy and Mouser, are fast and weave as they come, small and hard to hit, but fragile and weak.
+- The Ocelot, Serval, Tabby and Manx are all-rounders.
+- The Lynx and Caracal are heavy fighters: fast, tough and hard hitting, for a big bounty.
+- The Ragdoll, Persian and Sabretooth are slow and turn badly, but are tough, hit hard from further off than the rest and keep their distance,
   and may fire missiles: deadly head on, but easy to get behind.
-- The police fly Vipers, fast and accurate.
+- The police fly Tomcats, fast and accurate.
 
 Each system has a character from its data. Where the government is weak there are more pirates, and more of them heavy fighters;
 where it is strong, more police. The more people, the busier it is, and industrial systems see the big freighters.
 Hits take your shields down, fore or aft, then your energy, and they build up again slowly. With no energy left the game is over.
-Pirates and Thargoids bring a bounty, shown when you destroy one, some wanted more than others of their type, and the ships destroyed raise your rating, as in the original.
+Pirates and Hounds bring a bounty, shown when you destroy one, some wanted more than others of their type, and the ships destroyed raise your rating, from Harmless to Legend.
 
 ## Stories and companions
 
 Now and then, docking or coming into a system, a story finds you: a basket of lost kittens in space, a princess
-held by the Black Baron, a race between a tortoise and a hare, a Thargoid that wants to go home, a pirate's parrot
-who knows where the gold is, a wedding cake to deliver in one piece, a trader whose captain has turned into a Thargon,
+held by the Black Baron, a race between a tortoise and a hare, a Hound that wants to go home, a pirate's parrot
+who knows where the gold is, a wedding cake to deliver in one piece, a trader whose captain has turned into a Pup,
 an old admiral with two singing whales, and a farm boy who flies with his eyes shut.
 Each goes across a few nearby systems, picked when it starts, and has choices that matter. They show as pages over
 the view, while the game goes on: up and down pick a choice, and fire takes it, and in flight the other controls still
@@ -267,7 +267,7 @@ Without it, or without a card, the game starts straight away as Commander Jameso
   As in the original game we are always at the middle of things, and everything is seen along our ship's axes.
   A planet's edge is worked out in 3D, as the circle on it where our line of sight just touches it, so it is right however close we are,
   and it has more sides the bigger it looks.
-- `el_hud` is the dashboard, `el_chart` the charts and data, and `galaxy.c` makes the galaxies as the original game did.
+- `el_hud` is the dashboard, `el_chart` the charts and data, and `galaxy.c` makes the galaxies the way the original game did, from our own seed and words.
 - `el_attract` is what is shown between games, and `el_game` the game.
 
 ## The meter
@@ -288,22 +288,22 @@ host/build/harmless_host dock 420 20 frames
 `fly` starts a game, launches, flies about, looks at the charts, changes the options and fits everything.
 `dodo` is moved to the nearest system with a dodecahedron station, behind it, and the docking computer flies it in.
 `autodock` is put behind the station, facing away, and the docking computer, turned on in the options, flies it in.
-`galactic` has a galactic hyperdrive fitted and jumps from Lave into galaxy 2.
-`witch` has a jump go wrong into witchspace, among Thargoids, fires at them, and looks at the charts, centred halfway.
+`galactic` has a galactic hyperdrive fitted and jumps from Vikexa into galaxy 2.
+`witch` has a jump go wrong into witchspace, among Hounds, fires at them, and looks at the charts, centred halfway.
 `bomb` has an energy bomb fitted and three pirates put round it, arms the bomb, then sets it off.
 `pod` runs out of energy with an escape pod fitted and food in the hold, escapes, and docks without either.
 `dock` and `crash` launch, then are put on a run at the slot, level or rolled, to dock or hit the station.
-`hyper` picks Diso on the short range chart and jumps there from Lave, through the overdrive and the hyperdrive.
+`hyper` picks a system a few steps left on the short range chart and jumps there from Vikexa, through the overdrive and the hyperdrive.
 `story` has Pip aboard and the lost kittens start: the basket is scooped and its page read.
 `race` has the great race offered, and picks the second choice.
-`station` is put still in front of the slot and shoots the station, which launches Vipers and fires its guns.
-`target` fits everything, puts a Sidewinder ahead a little off the middle, which the sights follow, shoots it, and looks at the inventory.
-`fight` puts a Sidewinder ahead and fires at it, then a Python and fires a missile at it.
-`views` puts a Sidewinder behind with a rear laser fitted, looks back and fires at it, then looks left and right.
+`station` is put still in front of the slot and shoots the station, which launches Tomcats and fires its guns.
+`target` fits everything, puts a Kit ahead a little off the middle, which the sights follow, shoots it, and looks at the inventory.
+`fight` puts a Kit ahead and fires at it, then a Ragdoll and fires a missile at it.
+`views` puts a Kit behind with a rear laser fitted, looks back and fires at it, then looks left and right.
 `overdrive` launches, climbs away, faces the sun and holds B and up, going into the overdrive once clear of the station, until near the sun.
 `scoop` is put beside the sun with fuel scoops and an empty tank, fills it, scoops up a canister a little above the nose, shows the inventory, then dives into the sun.
-`trade` buys and sells in the market at Lave, buys a missile, and tries for a rear pulse laser.
-`shipyard` puts every ship on sale, buys an Adder, looks at an Anaconda, and shows the Adder on the status.
+`trade` buys and sells in the market at Vikexa, buys a missile, and tries for a rear pulse laser.
+`shipyard` puts every ship on sale, buys a Tabby, looks at a Sabretooth, and shows the Tabby on the status.
 Built with `EL_HOST_SAVE` defined, commanders are saved in `pico_dvi_harmless` where it is run, and `save` picks slot 2,
 names it NAMESON, buys food and launches, saving it, to show in the slot when run again,
 then fills the dashboard in the options, which stays filled when run again.

@@ -5,7 +5,7 @@
 //           and waits; built with EL_HOST_SAVE, the commanders go back to
 //           the title after 30 seconds
 // shipyard - starts a game, puts every ship on sale in the options, buys an
-//           Adder at the shipyard, looks at an Anaconda, then the status
+//           Tabby at the shipyard, looks at a Sabretooth, then the status
 // fly     - starts a game, launches, speeds up, rolls and climbs, looks at
 //           the charts moving the cursor, then changes the style and the
 //           dashboard in the options, and fits everything
@@ -23,7 +23,7 @@
 // galactic - starts a game, launches, climbs away, has a galactic hyperdrive
 //           fitted, and jumps from the galactic chart into galaxy 2
 // witch   - starts a game, launches, climbs away, then a jump to the nearest
-//           system goes wrong, into witchspace, among Thargoids, firing at
+//           system goes wrong, into witchspace, among Hounds, firing at
 //           them, then looks at the short range and galactic charts
 // dodo    - starts a game, launches, then is moved to a system with a
 //           dodecahedron station, behind it, and the docking computer flies in
@@ -31,28 +31,28 @@
 // hyper   - starts a game, launches, climbs away, picks Diso on the short
 //           range chart, then holds on into the overdrive and the hyperdrive,
 //           and jumps there
-// fight   - starts a game, launches, then a Sidewinder is put ahead, which
-//           we shoot down, and then a Python, at which we fire a missile
+// fight   - starts a game, launches, then a Kit is put ahead, which
+//           we shoot down, and then a Ragdoll, at which we fire a missile
 // target  - starts a game, launches, then has a targeting computer fitted and
-//           a Sidewinder put ahead, a little off the middle, which the sights
+//           a Kit put ahead, a little off the middle, which the sights
 //           follow and we shoot down, with everything else fitted, then
 //           looks at the inventory
 // station - starts a game, launches, is put still in front of the slot and
-//           shoots the station, which turns on us, launching Vipers and
+//           shoots the station, which turns on us, launching Tomcats and
 //           firing its guns
 // story   - starts a game, launches with Pip aboard, and the lost kittens
 //           start: a basket ahead, scooped, and its page read
 // race    - starts a game, launches, and the great race is offered, as if
 //           docked; down picks the second choice, and fire takes it
-// quill   - starts a game, docked, with the Thargoid going home and nobody
+// quill   - starts a game, docked, with the Hound going home and nobody
 //           aboard, and launches: Quill knocks before the tunnel, and is
-//           welcomed aboard, then the Thargoid follows us out
+//           welcomed aboard, then the Hound follows us out
 // clear   - built with EL_HOST_SAVE, after save: on the commanders, goes to
 //           slot 2's CLEAR, asks, says NO, asks again, and says YES
 // trade   - starts a game, and docked, buys food, holding to buy more, and
 //           computers, then a missile, and sells some food, then tries for
 //           a rear pulse laser
-// views   - starts a game, launches and climbs, then a Sidewinder is put
+// views   - starts a game, launches and climbs, then a Kit is put
 //           behind and a rear laser fitted, and we look back and shoot at it,
 //           then look left and right
 // scoop   - starts a game, launches, then has fuel scoops fitted and an
@@ -200,7 +200,7 @@ uint32_t host_input(uint32_t f) {
 	}
 	if (!strcmp(host_mode, "shipyard")) {
 		// Every ship for sale, from the options, then the shipyard: buy an
-		// Adder, look at the Anaconda, and round to the status
+		// Tabby, look at the Sabretooth, and round to the status
 		if (f >= 60 && f < 63) return START;
 		if (f >= 66 && f < 120 && (f - 66) % 6 < 3) return D;
 		if (f >= 130 && f < 133) return A;
@@ -330,7 +330,7 @@ uint32_t host_input(uint32_t f) {
 	}
 	if (!strcmp(host_mode, "hyper")) {
 		// Climb a quarter turn, away from both the planet and the station,
-		// and speed up, then pick Diso, 9 steps left of Lave, and back to
+		// and speed up, then pick the system a few steps left of home, and back to
 		// the front; then on into the overdrive and the hyperdrive
 		if (f >= 160 && f < 235) return D;
 		if (f >= 240 && f < 310) return B | U;
@@ -357,15 +357,15 @@ void host_frame(uint32_t frame, uint32_t sprites) {
 	if (frame == 300 && !strcmp(host_mode, "witch")) game_debug_witch();
 	if (frame == 600 && !strcmp(host_mode, "pod")) game_debug_pod();
 	if (frame == 200 && !strcmp(host_mode, "crash")) game_debug_approach(0.9f);
-	if (frame == 200 && !strcmp(host_mode, "fight")) game_debug_pirate("SIDEWINDER");
-	if (frame == 480 && !strcmp(host_mode, "fight")) game_debug_pirate("PYTHON");
+	if (frame == 200 && !strcmp(host_mode, "fight")) game_debug_pirate("KIT");
+	if (frame == 480 && !strcmp(host_mode, "fight")) game_debug_pirate("RAGDOLL");
 	if (frame == 200 && !strcmp(host_mode, "target")) game_debug_target();
 	if (frame == 200 && !strcmp(host_mode, "station")) game_debug_station();
 	if (frame == 200 && !strcmp(host_mode, "story")) game_debug_story(0, false);
 	if (frame == 200 && !strcmp(host_mode, "race")) game_debug_story(2, true);
 	if (frame == 120 && !strcmp(host_mode, "scoop")) game_debug_scoop();
 	if (frame == 180 && !strcmp(host_mode, "overdrive")) game_debug_face_sun();
-	if (frame == 240 && !strcmp(host_mode, "views")) game_debug_chaser("SIDEWINDER");
+	if (frame == 240 && !strcmp(host_mode, "views")) game_debug_chaser("KIT");
 	if (!strcmp(host_mode, "views")) {
 		// The shoulders, which the PC does not have: round to the rear,
 		// then left, right, and back to the front

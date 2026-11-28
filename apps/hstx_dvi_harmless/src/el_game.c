@@ -5,7 +5,7 @@
 // As in the original game, we are always at the middle of things: each frame
 // everything is seen from our ship, along its axes.
 //
-// A game starts docked at Lave, as in the original. To dock again, fly into
+// A game starts docked at Vikexa. To dock again, fly into
 // the station's slot, pointing at the station from in front of the slot,
 // with the slot level: the station spins, so roll to match it. Touching the
 // station any other way, or the planet, is the end of us.
@@ -91,7 +91,7 @@
 #define LAUNCH_DISTANCE 2.0f
 // How close to the station we can be, as our ship has some size
 #define STATION_MARGIN 30.0f
-// Shot at, the station launches this many Vipers, this often, from this far
+// Shot at, the station launches this many Tomcats, this often, from this far
 // out of the slot; and its guns reach this far, fire this often, hit this
 // often in percent, and hit this hard, less the further they go
 #define STATION_POLICE 4
@@ -149,8 +149,9 @@
 #define KEY_HELD(k) false
 #define KEY_PRESSED(k) false
 #endif
-// Where we start in the galaxy: Lave
-#define HOME 7
+// Where we start in the galaxy: Vikexa, a quiet corporate state with plenty
+// of systems in reach
+#define HOME 61
 
 // How fast we can go, in units a frame, and turn, in radians a frame, and
 // how quickly each changes while the buttons are held
@@ -295,9 +296,9 @@ static uint32_t _witch_to;
 static uint32_t _bomb_presses, _bomb_frames, _bomb_flash;
 static Frame_t _planet, _station;
 static float _planet_radius;
-// The station's model, a Coriolis or a dodecahedron, and how far its front
+// The station's model, a Spool or a dodecahedron, and how far its front
 // face, with the slot in the middle, is from its middle
-static const WireModel_t* _station_model = &model_coriolis;
+static const WireModel_t* _station_model = &model_spool;
 static float _station_face;
 static Vec3_t _sun_pos;
 // Frames left counting down to hyperspace, and where to
@@ -360,7 +361,7 @@ static uint32_t _kills;
 static int32_t _slot = -1;
 static char _name[SAVE_NAME_MAX] = "JAMESON";
 static bool _offender;
-// Whether we have shot at the station, which then launches Vipers after us,
+// Whether we have shot at the station, which then launches Tomcats after us,
 // how many more and when the next, fires its guns at us, and won't have us
 // back. It lasts until we leave the system.
 static bool _station_angry;
@@ -385,7 +386,7 @@ static ShipsWorld_t world(void) {
 	const GalaxySystem_t* sys = chart_system(chart_home());
 	return (ShipsWorld_t){ &_me, _station.pos, sys->government, sys->economy, sys->population, _offender, cmdr.scoops, _witch,
 		vec_scale(_me.f, _speed), _planet.pos, _planet_radius,
-		story_flag(STORY_FLAG_THARGOID_FRIEND), story_flag(STORY_FLAG_PIRATE_FRIEND) };
+		story_flag(STORY_FLAG_HOUND_FRIEND), story_flag(STORY_FLAG_PIRATE_FRIEND) };
 }
 
 // Repaired, as when docked
@@ -569,7 +570,7 @@ static void start_hyperspace(bool galactic) {
 }
 
 // Out of hyperspace in the new system, facing its planet
-// Witchspace: halfway, with the fuel spent, and Thargoids waiting
+// Witchspace: halfway, with the fuel spent, and Hounds waiting
 static void enter_witchspace(void) {
 	_witch_to = _hyper_to;
 	chart_set_away(chart_home(), _hyper_to);
@@ -592,8 +593,8 @@ static void enter_witchspace(void) {
 	companion_event(CE_WITCH, false);
 	story_event(STORY_JUMP, 0);
 	story_event(STORY_WITCH, 0);
-	// Friends of the Thargoids, maybe from just now
-	if (story_flag(STORY_FLAG_THARGOID_FRIEND)) ships_calm_aliens();
+	// Friends of the Hounds, maybe from just now
+	if (story_flag(STORY_FLAG_HOUND_FRIEND)) ships_calm_aliens();
 }
 
 // Into the next galaxy, after the last the first, at the system nearest
@@ -1099,7 +1100,7 @@ static void station_hit(void) {
 	companion_event(CE_SHOOT_STATION, true);
 }
 
-// The station after us: Vipers out of the slot, and its guns
+// The station after us: Tomcats out of the slot, and its guns
 static void station_attack(ShipsEvents_t* ev) {
 	if (_station_beam) --_station_beam;
 	if (!_station_angry || _witch) return;
@@ -1390,9 +1391,9 @@ void game_debug_face_sun(void) {
 void game_debug_bomb(void) {
 	const ShipsWorld_t w = world();
 	cmdr.bomb = true;
-	ships_debug_place(0, "SIDEWINDER", vec_add(_me.pos, vec_scale(_me.f, 2500.0f)), vec_scale(_me.f, -1.0f), _me.u, &w);
-	ships_debug_place(1, "MAMBA", vec_add(_me.pos, vec_scale(_me.f, 4000.0f)), vec_scale(_me.f, -1.0f), _me.u, &w);
-	ships_debug_place(2, "KRAIT", vec_sub(_me.pos, vec_scale(_me.r, 3000.0f)), _me.f, _me.u, &w);
+	ships_debug_place(0, "KIT", vec_add(_me.pos, vec_scale(_me.f, 2500.0f)), vec_scale(_me.f, -1.0f), _me.u, &w);
+	ships_debug_place(1, "OCELOT", vec_add(_me.pos, vec_scale(_me.f, 4000.0f)), vec_scale(_me.f, -1.0f), _me.u, &w);
+	ships_debug_place(2, "SERVAL", vec_sub(_me.pos, vec_scale(_me.r, 3000.0f)), _me.f, _me.u, &w);
 }
 
 // For trying the targeting computer on the PC: fits everything, it among it,
@@ -1401,11 +1402,11 @@ void game_debug_target(void) {
 	const ShipsWorld_t w = world();
 	trade_max_equipment();
 	const Vec3_t off = vec_add(vec_scale(_me.r, 220.0f), vec_scale(_me.u, 120.0f));
-	ships_debug_place(0, "SIDEWINDER", vec_add(_me.pos, vec_add(vec_scale(_me.f, 3000.0f), off)), vec_scale(_me.f, -1.0f), _me.u, &w);
+	ships_debug_place(0, "KIT", vec_add(_me.pos, vec_add(vec_scale(_me.f, 3000.0f), off)), vec_scale(_me.f, -1.0f), _me.u, &w);
 }
 
 // For trying a story's launch on the PC: a cabin, nobody aboard, and the
-// Thargoid going home, at the step where Quill knocks as we launch
+// Hound going home, at the step where Quill knocks as we launch
 void game_debug_quill(void) {
 	cmdr.cabin = true;
 	if (story_start(3, chart_home())) story_debug_step(3, 3);
@@ -1425,7 +1426,7 @@ void game_debug_galactic(void) {
 }
 
 // For trying witchspace on the PC: a jump to the nearest system goes wrong,
-// with the first Thargoid ahead of us, coming at us
+// with the first Hound ahead of us, coming at us
 void game_debug_witch(void) {
 	_hyper_to = chart_nearest(1);
 	cmdr.fuel -= chart_distance(_hyper_to);
@@ -1677,11 +1678,11 @@ static bool ships_near(void) {
 	return false;
 }
 
-// Our rating from how many ships we have destroyed, as in the original
+// Our rating from how many ships we have destroyed
 static const char* rating(uint32_t kills_made) {
-	static const uint32_t kills[] = { 8, 16, 32, 64, 128, 512, 2560, 6400 };
+	static const uint32_t kills[] = { 8, 20, 40, 80, 160, 480, 2400, 6000 };
 	static const char* const names[] = {
-		"Harmless", "Mostly Harmless", "Poor", "Average", "Above Average", "Competent", "Dangerous", "Deadly", "---- E L I T E ----"
+		"Harmless", "Nearly Harmless", "Scrappy", "Average", "Seasoned", "Capable", "Dangerous", "Deadly", "---- LEGEND ----"
 	};
 	uint32_t i = 0;
 	while (i < sizeof(kills) / sizeof(kills[0]) && kills_made >= kills[i]) ++i;
@@ -1712,7 +1713,7 @@ static void draw_status(void) {
 	}
 	y += STATUS_LINE;
 	screen_text(STATUS_X, y, "EQUIPMENT:", GAME_CYAN, false);
-	// In columns, clear of the Cobra
+	// In columns, clear of the Wildcat
 	const char* fitted[STATUS_FITTED_ROWS * 2];
 	const uint32_t n = trade_equipment_names(fitted, STATUS_FITTED_ROWS * 2);
 	for (uint32_t i = 0; i < n; ++i) {
@@ -1730,7 +1731,7 @@ static void draw_turning(const WireModel_t* model, float x) {
 	const float t = (float)_frame / 60.0f;
 	float m[3][3];
 	make_matrix(m, t * 0.5f, 0.45f, 0.0f);
-	const float z = 650.0f * model->radius / model_cobra.radius;
+	const float z = 650.0f * model->radius / model_wildcat.radius;
 	const Vec3_t pos = { x * z / (FOCAL * draw_aspect), -30.0f * z / FOCAL, z };
 	draw_object(model, pos, m, model->rgb, draw_style);
 }
@@ -2237,7 +2238,7 @@ static void page_draw(void) {
 
 static void draw_log(void) {
 	static const char* const skills[COMPANIONS] = {
-		NULL, "Spots pirates sooner", "Patches the shields", "Sells for more", "Talks to Thargoids"
+		NULL, "Spots pirates sooner", "Patches the shields", "Sells for more", "Talks to Hounds"
 	};
 	char s[GAME_TEXT_MAX + 1];
 	int32_t y = VIEW_TOP + 10;

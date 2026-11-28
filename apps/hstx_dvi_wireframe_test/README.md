@@ -1,6 +1,6 @@
 # Wireframe ships
 
-The galactic and short range charts and the data on systems from Elite, then every type of ship from Elite flying round a spinning Coriolis space station, past a sun, through a field of stars,
+The galactic and short range charts and the data on systems, made as in Elite, then every type of ship, our own cats and the alien dogs, flying round a spinning Spool space station, past a sun, through a field of stars,
 with missiles chasing two of them. The name of the nearest ship is shown at the top, and a dashboard after the original game's at the bottom.
 Every 10 seconds it changes between solid wireframes, see-through wireframes, filled faces with dark outlines, and plain filled faces,
 the filled ones shown both with and without dithering.
@@ -48,16 +48,16 @@ the filled ones shown both with and without dithering.
 
 Before the ships come the galactic chart, the short range chart and the data on a system, with the next of the eight galaxies each time round.
 
-- The galaxies are made as the original game made them, by `src/galaxy.c`: three numbers, turned over for each system in turn,
-  give where it is, its name, what it makes and the rest, and twisted give the next galaxy. So Lave is where it should be,
-  with Diso 3.6 light years away.
+- The galaxies are made the way the original game made them, by `src/galaxy.c`, from our own seed and syllables: three
+  numbers, turned over for each system in turn, give where it is, its name, what it makes and the rest, and twisted give
+  the next galaxy. We start at Vikexa, with Gaduje 1.3 light years away.
 - The galactic chart is twice as wide as it is tall, as in the original. The systems are dots, added in bands of 8 rows
-  so each sprite has only a few to look at on a row. The cross is where we are, Lave in the first galaxy, inside the circle we can jump to.
+  so each sprite has only a few to look at on a row. The cross is where we are, Vikexa in the first galaxy, inside the circle we can jump to.
 - The short range chart shows the systems round us as circles as big as their planets, coloured from red for rich industrial
   to blue for poor agricultural, with their names where there is room.
 - The data on a system shows us first, then the nearest systems in turn: its economy, government, tech level,
-  population and who lives there, and what it is known for, made up from its numbers as in Ian Bell's Text Elite,
-  so Lave is most famous for its vast rain forests and the Lavian tree grub.
+  population and who lives there, and what it is known for, a sentence made up from its numbers, so
+  Vikexa is a soggy backwater and Lolodu is celebrated for its floating tar lakes and its Lolodian opera.
 - Under the data is a picture of the system: its sun, its planet turning, as big as it is in km and coloured like it is on the chart,
   and the station going round it. As in the original game, the planet has a meridian and an equator or a crater on the side facing us.
 - The charts and data are always drawn as wireframes, to look like data: see-through when that is the style,
@@ -86,7 +86,7 @@ on their own, such as filling a pixel or drawing a run of a line, shows the resu
 
 ## Changing the models
 
-The ships follow the shapes of those in the original game, though not exactly.
+The ships are our own: cats, with ears, whiskers and the odd pair of fangs, and the dogs, with floppy ears and tails.
 The faces and edges are worked out from the corners of each hull by `art/ship_model.py`,
 which adds details such as the engines as shapes on the faces they sit on, or as lines, like the gun and the missiles' fins.
 It writes `src/ship_model.c`.

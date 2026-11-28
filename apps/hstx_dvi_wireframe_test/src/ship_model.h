@@ -47,9 +47,11 @@ typedef struct {
 	uint8_t rgb[3];
 } WireModel_t;
 
-extern const WireModel_t model_cobra;
-extern const WireModel_t model_coriolis;
+extern const WireModel_t model_wildcat;
+extern const WireModel_t model_spool;
+extern const WireModel_t model_yarn;
 extern const WireModel_t model_missile;
+extern const WireModel_t model_canister;
 
 // The ships that fly round the station
 #define MODEL_SHIP_COUNT 24

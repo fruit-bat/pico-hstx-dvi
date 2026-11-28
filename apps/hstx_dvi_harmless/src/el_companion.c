@@ -112,7 +112,7 @@ static const Says_t _sly[CE_EVENTS] = {
 	[CE_MISSILE_IN] = { -1, { "SOMEONE DOESN'T LIKE YOU.", NULL } },
 	[CE_PIRATES] = { 0, { "OLD FRIENDS. NOT FRIENDLY.", NULL } },
 	[CE_ESCAPE] = { -3, { "I KNEW A GUY... NEVER MIND.", NULL } },
-	[CE_QUIET] = { 0, { "I KNEW A GUY ON LAVE...", "OFFICER, LOVELY TO SEE YOU." } },
+	[CE_QUIET] = { 0, { "I KNEW A GUY ON VIKEXA...", "OFFICER, LOVELY TO SEE YOU." } },
 	[CE_JOIN] = { 0, { "NO QUESTIONS. I LIKE THAT.", NULL } },
 	[CE_BACK] = { 2, { "TOLD THEM NOTHING.", NULL } },
 };
@@ -141,7 +141,7 @@ static const Says_t _quill[CE_EVENTS] = {
 	[CE_MISSILE_IN] = { -1, { "A MISSILE! HOW RUDE.", NULL } },
 	[CE_PIRATES] = { 0, { "HOSTILE HOMINIDS AHEAD.", NULL } },
 	[CE_ESCAPE] = { -2, { "MY SPECIMENS!", NULL } },
-	[CE_QUIET] = { 1, { "THARGOIDS HAVE SIX HEARTS.", "THE STARS SING, YOU KNOW." } },
+	[CE_QUIET] = { 1, { "HOUNDS HAVE SIX HEARTS.", "THE STARS SING, YOU KNOW." } },
 	[CE_JOIN] = { 0, { "SPLENDID. ONWARD!", NULL } },
 	[CE_BACK] = { 3, { "I TOOK NOTES ON THEM.", NULL } },
 };

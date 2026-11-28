@@ -41,7 +41,7 @@ uint32_t story_host_galaxy(void) { return 0; }
 uint32_t story_host_here(void) { return _here; }
 bool story_host_has_cabin(void) { return _cabin; }
 uint32_t story_host_cash(void) { return _cash; }
-// A Cobra's hold, less the cabin and what the stories put there
+// A Wildcat's hold, less the cabin and what the stories put there
 uint32_t story_host_room(void) { return 20 - (_cabin ? 5 : 0) - story_item_tonnes(); }
 bool story_host_fitted(uint32_t kit) { return kit == KIT_TARGETING && _targeting; }
 

@@ -1,7 +1,6 @@
 // Copyright (c) 2024 fruit-bat.
 
-// The eight galaxies of Elite, each of 256 systems, made from three numbers
-// as the original game did.
+// Eight galaxies, each of 256 systems, made from three numbers, the seed.
 #pragma once
 
 #include <stddef.h>
@@ -37,5 +36,5 @@ uint32_t galaxy_distance(const GalaxySystem_t* a, const GalaxySystem_t* b);
 // Who lives there, such as "Human Colonials" or "Large Green Slimy Frogs"
 void galaxy_species(const GalaxySystem_t* sys, char* out, size_t n);
 
-// What the system is known for, as the original game described it
+// What the system is known for, a sentence made from its seed
 void galaxy_description(const GalaxySystem_t* sys, char* out, size_t n);

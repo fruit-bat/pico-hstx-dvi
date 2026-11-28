@@ -1,0 +1,132 @@
+# Builds every app for the Pico 2 and keeps the UF2 files as an artifact of the
+# run. Pushing a tag such as v1.0 also makes a GitHub release with them.
+#
+# The apps expect their libraries checked out next to this project (see
+# apps/CMakeLists.txt, PICO_FOLDER), so they are all checked out side by side
+# in the workspace:
+#
+#   pico-hstx-dvi/   this project
+#   pico-vt/         the terminal emulator
+#   pico-nespad/     the NES/SNES pads
+#   CPM-Emulator/    the Z80 and CP/M, for hstx_dvi_cpm
+#   pimoroni-pico/   the SD card and FatFs drivers
+#   pico-sdk/, pico-extras/
+#
+# The options left off by default (GAME_PS2KBD, GAME_USBKBD) need other
+# libraries, so aren't built here.
+
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # for making a release from a tag
+
+env:
+  PICO_SDK_REF: 2.3.0
+  PICO_EXTRAS_REF: sdk-2.3.0
+  PIMORONI_PICO_REF: v1.27.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # pico2_w could be added, doubling the UF2s
+        board: [ pico2 ]
+    steps:
+      - name: Check out pico-hstx-dvi
+        uses: actions/checkout@v4
+        with:
+          path: pico-hstx-dvi
+
+      - name: Check out pico-vt
+        uses: actions/checkout@v4
+        with:
+          repository: fruit-bat/pico-vt
+          path: pico-vt
+
+      - name: Check out pico-nespad
+        uses: actions/checkout@v4
+        with:
+          repository: fruit-bat/pico-nespad
+          path: pico-nespad
+
+      - name: Check out CPM-Emulator
+        uses: actions/checkout@v4
+        with:
+          repository: fruit-bat/CPM-Emulator
+          path: CPM-Emulator
+          submodules: recursive
+
+      - name: Check out pimoroni-pico
+        uses: actions/checkout@v4
+        with:
+          repository: pimoroni/pimoroni-pico
+          ref: ${{ env.PIMORONI_PICO_REF }}
+          path: pimoroni-pico
+
+      - name: Check out the Pico SDK
+        uses: actions/checkout@v4
+        with:
+          repository: raspberrypi/pico-sdk
+          ref: ${{ env.PICO_SDK_REF }}
+          path: pico-sdk
+          submodules: recursive
+
+      - name: Check out the Pico extras
+        uses: actions/checkout@v4
+        with:
+          repository: raspberrypi/pico-extras
+          ref: ${{ env.PICO_EXTRAS_REF }}
+          path: pico-extras
+
+      # A slower SPI clock for the SD card than pimoroni-pico's, as used when
+      # developing: some cards don't work at the faster one
+      - name: Slow the SD card's clock
+        run: |
+          sed -i 's/float clkdiv = 3.0f;/float clkdiv = 3.6f;/' pimoroni-pico/drivers/sdcard/sdcard.c
+          grep -q 'clkdiv = 3.6f' pimoroni-pico/drivers/sdcard/sdcard.c
+
+      - name: Install the Arm toolchain
+        uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: '14.2.Rel1'
+
+      - name: Install the build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      # The SDK builds picotool, which the UF2s are made with, the first time
+      - name: Configure
+        run: >
+          cmake -S pico-hstx-dvi/apps -B build -G Ninja
+          -DPICO_BOARD=${{ matrix.board }}
+          -DPICO_SDK_PATH=$GITHUB_WORKSPACE/pico-sdk
+          -DPICO_EXTRAS_PATH=$GITHUB_WORKSPACE/pico-extras
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Gather the UF2s
+        run: |
+          mkdir -p uf2
+          find build -name 'hstx_dvi_*.uf2' -exec cp {} uf2/ \;
+          cp pico-hstx-dvi/LICENSE pico-hstx-dvi/CREDITS.md uf2/
+          ls -l uf2
+
+      - name: Keep the UF2s
+        uses: actions/upload-artifact@v4
+        with:
+          name: pico-hstx-dvi-${{ matrix.board }}
+          path: uf2/
+
+      - name: Make a release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: uf2/*

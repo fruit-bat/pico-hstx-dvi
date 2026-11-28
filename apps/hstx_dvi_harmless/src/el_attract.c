@@ -83,7 +83,7 @@ static void move_objects(uint32_t frame) {
 	const float t = (float)frame / 60.0f;
 	Parader_t* o = &_objects[OBJ_STATION];
 	// Every other time round, the dodecahedron
-	o->model = (frame / 100000u) & 1 ? &model_dodo : &model_coriolis;
+	o->model = (frame / 100000u) & 1 ? &model_yarn : &model_spool;
 	o->pos = (Vec3_t){ 0.0f, 0.0f, STATION_Z };
 	o->yaw = PI_F;
 	o->pitch = 0.15f;
@@ -188,12 +188,12 @@ static void draw_dashboard(uint32_t frame, bool parade) {
 	hud_draw(&hud, blips, OBJECTS, draw_hud_filled);
 }
 
-// The title: a Cobra turning slowly in the middle of the view
+// The title: a Wildcat turning slowly in the middle of the view
 static void draw_title(uint32_t frame) {
 	const float t = (float)frame / 60.0f;
 	float m[3][3];
 	make_matrix(m, t * 0.5f, 0.45f + 0.15f * sinf(t * 0.3f), 0.15f * sinf(t * 0.4f));
-	draw_object(&model_cobra, (Vec3_t){ 0.0f, 0.0f, 420.0f }, m, model_cobra.rgb, draw_style);
+	draw_object(&model_wildcat, (Vec3_t){ 0.0f, 0.0f, 420.0f }, m, model_wildcat.rgb, draw_style);
 	GameText_t* p = &_press[draw_set()];
 	game_text_set_smooth(p, "PRESS FIRE");
 	// Flashing

@@ -71,6 +71,9 @@ void game_seq_sound(const SeqSound_t* s, uint32_t id);
 // Lets go of its notes, which then die away
 void game_seq_sound_stop(uint32_t id);
 bool game_seq_sound_playing(uint32_t id);
+// Every sound stopped, and cut off at once rather than dying away, so nothing
+// left of one is heard when the volume is turned up again
+void game_seq_sounds_cut(void);
 // From 0 to 127, as its SeqLevel_e says
 void game_seq_sound_level(uint32_t id, uint8_t level);
 // A tune, after any other has faded out over fade ticks; the tune playing

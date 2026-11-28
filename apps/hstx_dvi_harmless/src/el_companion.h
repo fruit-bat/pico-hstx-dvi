@@ -22,7 +22,7 @@ typedef enum {
 	COMPANION_PIP,   // a nervous navigator: warns of pirates sooner
 	COMPANION_MARGE, // the ship's engineer: patches the shields once a fight
 	COMPANION_SLY,   // a retired smuggler: sells for a little more
-	COMPANION_QUILL, // a xenobiologist: talks to Thargoids, in the stories
+	COMPANION_QUILL, // a xenobiologist: talks to Hounds, in the stories
 	COMPANIONS
 } Companion_e;
 

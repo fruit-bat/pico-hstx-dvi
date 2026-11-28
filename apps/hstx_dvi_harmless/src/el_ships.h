@@ -3,8 +3,8 @@
 // The other ships in a system: traders going about their business, pirates
 // that come for us, and the police, who come for us if we are an offender.
 // With the explosions of those destroyed, the cargo canisters some leave
-// behind, and the missiles. Now and then a Thargoid, and in witchspace,
-// between systems, nothing but Thargoids, each launching Thargons, little
+// behind, and the missiles. Now and then a Hound, and in witchspace,
+// between systems, nothing but Hounds, each launching Pups, little
 // drones that go dead when it is destroyed.
 //
 // Each type of ship has a character of its own: light fighters are fast and
@@ -23,8 +23,8 @@ typedef enum {
 	ROLE_TRADER = 0,
 	ROLE_PIRATE,
 	ROLE_POLICE,
-	ROLE_THARGOID,
-	ROLE_THARGON
+	ROLE_HOUND,
+	ROLE_PUP
 } Role_e;
 
 // How a type of ship flies and fights
@@ -39,7 +39,7 @@ typedef struct {
 	float range;     // how far its laser reaches
 	float close;     // how close it comes before breaking off
 	bool jinks;      // weaves about as it comes in
-	uint32_t missiles; // or for a Thargoid, Thargons
+	uint32_t missiles; // or for a Hound, Pups
 	uint32_t bounty; // in tenths of a credit
 } ShipClass_t;
 
@@ -58,7 +58,7 @@ typedef struct {
 	uint32_t beam;     // frames its laser is shown for
 	uint32_t retreat;  // frames it turns away for, having come too close
 	uint32_t respawn;  // frames until another takes its place, once destroyed
-	int32_t mother;    // for a Thargon, the Thargoid that launched it, or -1
+	int32_t mother;    // for a Pup, the Hound that launched it, or -1
 	uint32_t wanted;   // its bounty, in percent of its class's, as some are wanted more
 	// A ship in a story: its id there, from 1, or 0, what it is called, how
 	// it goes, whether it can be disabled and has been, whether it has come
@@ -78,7 +78,7 @@ typedef struct {
 	Frame_t fr;
 	Vec3_t drift;
 	float roll, pitch;
-	bool alien;       // alien items, from a Thargon
+	bool alien;       // alien items, from a Pup
 	bool on;
 	uint8_t item;     // a story's named item, or 0
 } Canister_t;
@@ -99,7 +99,7 @@ typedef struct {
 	Vec3_t velocity;     // ours, in units a frame
 	Vec3_t planet;       // where the planet is, for racing to
 	float planet_radius;
-	bool aliens_friendly; // Thargoids leave us be, unless shot
+	bool aliens_friendly; // Hounds leave us be, unless shot
 	bool pirates_friendly;
 } ShipsWorld_t;
 
@@ -108,7 +108,7 @@ typedef struct {
 	float fore, aft;  // damage to our shields, from in front and behind
 	uint32_t kills;   // ships we destroyed
 	uint32_t bounty;  // for the pirates among them, in tenths of a credit
-	bool innocent;    // whether any was not a pirate or a Thargoid
+	bool innocent;    // whether any was not a pirate or a Hound
 	bool missile;     // whether a missile was fired at us
 	uint32_t scooped; // canisters we picked up
 	uint32_t aliens;  // of those, alien items
@@ -121,7 +121,7 @@ typedef struct {
 	bool rammed;      // a ship ran into us
 } ShipsEvents_t;
 
-// New ships for a new system, or Thargoids round us in witchspace
+// New ships for a new system, or Hounds round us in witchspace
 void ships_enter(const ShipsWorld_t* w);
 void ships_move(const ShipsWorld_t* w, ShipsEvents_t* ev);
 // The ship in our sights within range, or -1
@@ -138,11 +138,11 @@ void ships_story_spawn(uint8_t id, const char* label, const char* cls, uint8_t g
 	Vec3_t pos, Vec3_t f, Vec3_t u, const ShipsWorld_t* w);
 // The story ships stop fighting
 void ships_story_calm(void);
-// The Thargoids stop fighting, unless shot
+// The Hounds stop fighting, unless shot
 void ships_calm_aliens(void);
 // A canister holding a story's named item, at pos
 void ships_story_canister(uint8_t item, Vec3_t pos);
-// A Viper launched from the station's slot, at frame from, after us; false if
+// A Tomcat launched from the station's slot, at frame from, after us; false if
 // there is no room for one
 bool ships_launch_police(const Frame_t* from, const ShipsWorld_t* w);
 // The ship nearest the way we point, for a missile, or -1
@@ -173,7 +173,7 @@ void ships_debug_place(uint32_t i, const char* name, Vec3_t pos, Vec3_t f, Vec3_
 void ships_debug_canister(Vec3_t pos);
 // An explosion, as when a ship is destroyed
 void ships_explode(Vec3_t pos, float size);
-// The model of a ship, by its name, or a Cobra Mk III's
+// The model of a ship, by its name, or a Wildcat's
 const WireModel_t* ships_model(const char* name);
 // Explosions, lasers fired at us and missiles, before the ships so they are over them
 void ships_draw_effects(const Frame_t* me, Style_e style, uint32_t frame);

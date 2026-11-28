@@ -85,54 +85,54 @@ Canister_t canisters[CANISTERS];
 #define CANISTER_DAMAGE 0.1f
 // The scoops take a canister hitting us lower than this, from -1 below to 1 above
 #define SCOOP_ABOVE 0.5f
-// The chance a new ship is a Thargoid, out of 1000, how many come for us in
-// witchspace, and how far off; the chance each frame a Thargoid launches a
-// Thargon, when it can, out of 10000, and from how far; and the chance a
-// Thargon destroyed leaves alien items, in percent, and when it is dead
-#define THARGOID_CHANCE 15
-#define WITCH_THARGOIDS 2
+// The chance a new ship is a Hound, out of 1000, how many come for us in
+// witchspace, and how far off; the chance each frame a Hound launches a
+// Pup, when it can, out of 10000, and from how far; and the chance a
+// Pup destroyed leaves alien items, in percent, and when it is dead
+#define HOUND_CHANCE 15
+#define WITCH_HOUNDS 2
 #define WITCH_NEAR 6000.0f
 #define WITCH_FAR 10000.0f
-#define THARGON_CHANCE 60
-#define THARGON_RANGE 8000.0f
-#define THARGON_ALIEN 40
-#define THARGON_DEAD_ALIEN 100
+#define PUP_CHANCE 60
+#define PUP_RANGE 8000.0f
+#define PUP_ALIEN 40
+#define PUP_DEAD_ALIEN 100
 
 // The pieces of a destroyed ship flying apart
 #define EXPLOSIONS 4
 #define DEBRIS 10
 #define EXPLOSION_FRAMES 70
 
-// The types of ship, loosely after the original game
+// The types of ship: cats, and the dogs
 static const ShipClass_t _classes[] = {
 	// Light fighters: fast and agile, small so hard to hit, but fragile and weak
-	{ "SIDEWINDER",    20.0f, 0.050f,  2.0f, 0.08f, 40, 45, 4000.0f,  500.0f, true,  0,  50 },
-	{ "GECKO",         19.0f, 0.050f,  2.0f, 0.08f, 40, 45, 4000.0f,  500.0f, true,  0,  55 },
-	{ "WORM",          18.0f, 0.050f,  1.5f, 0.06f, 45, 40, 3500.0f,  500.0f, true,  0,  30 },
+	{ "KIT",       20.0f, 0.050f,  2.0f, 0.08f, 40, 45, 4000.0f,  500.0f, true,  0,  50 },
+	{ "MOGGY",         19.0f, 0.050f,  2.0f, 0.08f, 40, 45, 4000.0f,  500.0f, true,  0,  55 },
+	{ "MOUSER",          18.0f, 0.050f,  1.5f, 0.06f, 45, 40, 3500.0f,  500.0f, true,  0,  30 },
 	// All-rounders
-	{ "MAMBA",         17.0f, 0.040f,  4.0f, 0.12f, 45, 55, 5000.0f,  700.0f, false, 1, 150 },
-	{ "KRAIT",         17.0f, 0.040f,  3.5f, 0.12f, 45, 55, 5000.0f,  700.0f, false, 0, 100 },
-	{ "ADDER",         14.0f, 0.035f,  4.0f, 0.12f, 50, 55, 5000.0f,  700.0f, false, 0,  40 },
-	{ "COBRA MK I",    15.0f, 0.035f,  4.0f, 0.14f, 50, 55, 5000.0f,  700.0f, false, 1,  75 },
+	{ "OCELOT",         17.0f, 0.040f,  4.0f, 0.12f, 45, 55, 5000.0f,  700.0f, false, 1, 150 },
+	{ "SERVAL",         17.0f, 0.040f,  3.5f, 0.12f, 45, 55, 5000.0f,  700.0f, false, 0, 100 },
+	{ "TABBY",         14.0f, 0.035f,  4.0f, 0.12f, 50, 55, 5000.0f,  700.0f, false, 0,  40 },
+	{ "MANX",    15.0f, 0.035f,  4.0f, 0.14f, 50, 55, 5000.0f,  700.0f, false, 1,  75 },
 	// Heavy fighters: fast, tough and hard hitting
-	{ "ASP MK II",     22.0f, 0.045f,  7.0f, 0.20f, 35, 65, 6000.0f,  800.0f, false, 1, 200 },
-	{ "FER-DE-LANCE",  18.0f, 0.040f,  7.0f, 0.20f, 35, 65, 6000.0f,  800.0f, false, 1, 250 },
+	{ "LYNX",     22.0f, 0.045f,  7.0f, 0.20f, 35, 65, 6000.0f,  800.0f, false, 1, 200 },
+	{ "CARACAL",  18.0f, 0.040f,  7.0f, 0.20f, 35, 65, 6000.0f,  800.0f, false, 1, 250 },
 	// The police
-	{ "VIPER",         20.0f, 0.045f,  6.0f, 0.16f, 35, 70, 6000.0f,  700.0f, false, 1,   0 },
+	{ "TOMCAT",         20.0f, 0.045f,  6.0f, 0.16f, 35, 70, 6000.0f,  700.0f, false, 1,   0 },
 	// Traders. The big ones are slow and turn badly, but are tough and hit
 	// hard from further off than the rest, keeping their distance
-	{ "COBRA MK III",  15.0f, 0.035f,  6.0f, 0.15f, 45, 60, 6000.0f,  800.0f, false, 1,   0 },
-	{ "MORAY",         14.0f, 0.035f,  5.0f, 0.13f, 50, 55, 5000.0f,  800.0f, false, 0,   0 },
-	{ "PYTHON",        10.0f, 0.015f, 12.0f, 0.30f, 55, 70, 8000.0f, 1500.0f, false, 2,   0 },
-	{ "BOA",           10.0f, 0.015f, 12.0f, 0.30f, 55, 65, 8000.0f, 1500.0f, false, 1,   0 },
-	{ "ANACONDA",       8.0f, 0.012f, 16.0f, 0.35f, 60, 70, 8000.0f, 1800.0f, false, 2,   0 },
+	{ "WILDCAT",  15.0f, 0.035f,  6.0f, 0.15f, 45, 60, 6000.0f,  800.0f, false, 1,   0 },
+	{ "SIAMESE",         14.0f, 0.035f,  5.0f, 0.13f, 50, 55, 5000.0f,  800.0f, false, 0,   0 },
+	{ "RAGDOLL",        10.0f, 0.015f, 12.0f, 0.30f, 55, 70, 8000.0f, 1500.0f, false, 2,   0 },
+	{ "PERSIAN",           10.0f, 0.015f, 12.0f, 0.30f, 55, 65, 8000.0f, 1500.0f, false, 1,   0 },
+	{ "SABRETOOTH",       8.0f, 0.012f, 16.0f, 0.35f, 60, 70, 8000.0f, 1800.0f, false, 2,   0 },
 	// Unarmed, and run
-	{ "TRANSPORTER",    8.0f, 0.020f,  2.0f, 0.00f, 60,  0,    0.0f, 1000.0f, false, 0,   0 },
-	{ "ORBIT SHUTTLE",  8.0f, 0.020f,  2.0f, 0.00f, 60,  0,    0.0f, 1000.0f, false, 0,   0 },
-	// Aliens: the Thargoid is big and tough, and launches Thargons, which are
+	{ "CARRIER",    8.0f, 0.020f,  2.0f, 0.00f, 60,  0,    0.0f, 1000.0f, false, 0,   0 },
+	{ "CATFLAP",  8.0f, 0.020f,  2.0f, 0.00f, 60,  0,    0.0f, 1000.0f, false, 0,   0 },
+	// Aliens: the Hound is big and tough, and launches Pups, which are
 	// fast and weak, and weave
-	{ "THARGOID",      14.0f, 0.030f, 12.0f, 0.18f, 40, 60, 7000.0f, 1500.0f, false, 4, 500 },
-	{ "THARGON",       22.0f, 0.060f,  1.0f, 0.05f, 50, 40, 3000.0f,  300.0f, true,  0,  50 },
+	{ "HOUND",      14.0f, 0.030f, 12.0f, 0.18f, 40, 60, 7000.0f, 1500.0f, false, 4, 500 },
+	{ "PUP",       22.0f, 0.060f,  1.0f, 0.05f, 50, 40, 3000.0f,  300.0f, true,  0,  50 },
 };
 #define CLASSES (sizeof(_classes) / sizeof(_classes[0]))
 
@@ -150,8 +150,8 @@ static const ShipClass_t _classes[] = {
 #define BIG_TRADER_COUNT 3
 #define UNARMED_FIRST 15
 #define UNARMED_COUNT 2
-#define THARGOID 17
-#define THARGON 18
+#define HOUND 17
+#define PUP 18
 
 typedef struct {
 	Vec3_t pos;
@@ -198,7 +198,7 @@ static const WireModel_t* model_named(const char* name) {
 	for (uint32_t i = 0; i < MODEL_SHIP_COUNT; ++i) {
 		if (!strcmp(model_ships[i]->name, name)) return model_ships[i];
 	}
-	return &model_cobra;
+	return &model_wildcat;
 }
 
 static const ShipClass_t* class_named(const char* name) {
@@ -229,7 +229,7 @@ float ships_laser_falloff(float d, float range) {
 
 uint32_t ships_bounty(uint32_t i) {
 	const Ship_t* s = &ships[i];
-	if (s->role != ROLE_PIRATE && s->role != ROLE_THARGOID && s->role != ROLE_THARGON) return 0;
+	if (s->role != ROLE_PIRATE && s->role != ROLE_HOUND && s->role != ROLE_PUP) return 0;
 	return s->cls->bounty * s->wanted / 100;
 }
 
@@ -261,10 +261,10 @@ static void new_ship(Ship_t* s, const ShipsWorld_t* w) {
 		else if (k < big + 15) set_class(s, pick(UNARMED_FIRST, UNARMED_COUNT));
 		else set_class(s, pick(SMALL_TRADER_FIRST, SMALL_TRADER_COUNT));
 	}
-	// Rarely, a Thargoid
-	if ((uint32_t)(rand() % 1000) < THARGOID_CHANCE) {
-		s->role = ROLE_THARGOID;
-		set_class(s, &_classes[THARGOID]);
+	// Rarely, a Hound
+	if ((uint32_t)(rand() % 1000) < HOUND_CHANCE) {
+		s->role = ROLE_HOUND;
+		set_class(s, &_classes[HOUND]);
 	}
 	const Vec3_t pos = vec_add(w->station, vec_scale(rand_unit(), rand_range(SPAWN_NEAR, SPAWN_FAR)));
 	frame_set(&s->fr, pos, rand_unit(), rand_unit());
@@ -272,7 +272,7 @@ static void new_ship(Ship_t* s, const ShipsWorld_t* w) {
 	s->roll = rand_range(-0.01f, 0.01f);
 	s->pitch = rand_range(-0.004f, 0.004f);
 	s->alive = true;
-	s->hostile = (s->role == ROLE_PIRATE && !w->pirates_friendly) || (s->role == ROLE_THARGOID && !w->aliens_friendly) ||
+	s->hostile = (s->role == ROLE_PIRATE && !w->pirates_friendly) || (s->role == ROLE_HOUND && !w->aliens_friendly) ||
 		(s->role == ROLE_POLICE && w->offender);
 	s->story = 0;
 	s->goal = GOAL_FIGHT;
@@ -299,14 +299,14 @@ void ships_enter(const ShipsWorld_t* w) {
 	_traffic = 3 + w->population / 16;
 	if (_traffic > SHIPS) _traffic = SHIPS;
 	_witch = w->witch;
-	// In witchspace, Thargoids round us, and room for their Thargons
-	if (_witch) _traffic = WITCH_THARGOIDS + (uint32_t)rand() % 2;
+	// In witchspace, Hounds round us, and room for their Pups
+	if (_witch) _traffic = WITCH_HOUNDS + (uint32_t)rand() % 2;
 	for (uint32_t i = 0; i < SHIPS; ++i) {
 		if (i < _traffic && _witch) {
 			Ship_t* s = &ships[i];
 			new_ship(s, w);
-			s->role = ROLE_THARGOID;
-			set_class(s, &_classes[THARGOID]);
+			s->role = ROLE_HOUND;
+			set_class(s, &_classes[HOUND]);
 			s->hostile = !w->aliens_friendly;
 			const Vec3_t pos = vec_add(w->me->pos, vec_scale(rand_unit(), rand_range(WITCH_NEAR, WITCH_FAR)));
 			frame_set(&s->fr, pos, vec_unit(vec_sub(w->me->pos, pos)), rand_unit());
@@ -406,26 +406,26 @@ static void destroy(Ship_t* s, ShipsEvents_t* ev, bool by_us) {
 		drop(s);
 		s->story = 0;
 	}
-	const bool thargon = s->role == ROLE_THARGON;
+	const bool pup = s->role == ROLE_PUP;
 	const uint32_t cargo = s->role == ROLE_TRADER ? TRADER_CARGO : s->role == ROLE_PIRATE ? PIRATE_CARGO :
-		thargon ? (s->hostile ? THARGON_ALIEN : THARGON_DEAD_ALIEN) : 0;
-	if (percent() < cargo) new_canister(s->fr.pos, vec_scale(s->fr.f, s->speed * CANISTER_DRIFT), thargon);
+		pup ? (s->hostile ? PUP_ALIEN : PUP_DEAD_ALIEN) : 0;
+	if (percent() < cargo) new_canister(s->fr.pos, vec_scale(s->fr.f, s->speed * CANISTER_DRIFT), pup);
 	s->alive = false;
 	s->beam = 0;
-	// Nothing new comes in witchspace, or past the traffic, where only Thargons go
+	// Nothing new comes in witchspace, or past the traffic, where only Pups go
 	s->respawn = _witch || (uint32_t)(s - ships) >= _traffic ? 0 : RESPAWN_FRAMES;
 	if (by_us) {
 		++ev->kills;
 		const uint32_t bounty = ships_bounty((uint32_t)(s - ships));
-		if (s->role == ROLE_PIRATE || s->role == ROLE_THARGOID || thargon) ev->bounty += bounty;
+		if (s->role == ROLE_PIRATE || s->role == ROLE_HOUND || pup) ev->bounty += bounty;
 		else ev->innocent = true;
 	}
-	// A Thargoid's Thargons go dead, and drift, tumbling
-	if (s->role == ROLE_THARGOID) {
+	// A Hound's Pups go dead, and drift, tumbling
+	if (s->role == ROLE_HOUND) {
 		const int32_t me = (int32_t)(s - ships);
 		for (uint32_t i = 0; i < SHIPS; ++i) {
 			Ship_t* t = &ships[i];
-			if (!t->alive || t->role != ROLE_THARGON || t->mother != me) continue;
+			if (!t->alive || t->role != ROLE_PUP || t->mother != me) continue;
 			t->mother = -1;
 			t->hostile = false;
 			t->beam = 0;
@@ -478,12 +478,12 @@ static bool launch_missile(Frame_t from, int32_t target) {
 	return false;
 }
 
-static void launch_thargon(Ship_t* mother, uint32_t i) {
+static void launch_pup(Ship_t* mother, uint32_t i) {
 	for (uint32_t k = 0; k < SHIPS; ++k) {
 		Ship_t* t = &ships[k];
 		if (t->alive) continue;
-		set_class(t, &_classes[THARGON]);
-		t->role = ROLE_THARGON;
+		set_class(t, &_classes[PUP]);
+		t->role = ROLE_PUP;
 		t->mother = (int32_t)i;
 		t->fr = mother->fr;
 		t->fr.pos = vec_add(mother->fr.pos, vec_scale(mother->fr.f, mother->model->radius + t->model->radius));
@@ -551,9 +551,9 @@ static void attack(Ship_t* s, uint32_t i, const ShipsWorld_t* w, ShipsEvents_t* 
 			else ev->aft += c->damage * falloff;
 		}
 	}
-	// A Thargoid launches its Thargons into any room there is
-	if (s->role == ROLE_THARGOID) {
-		if (s->missiles && d < THARGON_RANGE && (uint32_t)(rand() % 10000) < THARGON_CHANCE) launch_thargon(s, i);
+	// A Hound launches its Pups into any room there is
+	if (s->role == ROLE_HOUND) {
+		if (s->missiles && d < PUP_RANGE && (uint32_t)(rand() % 10000) < PUP_CHANCE) launch_pup(s, i);
 		return;
 	}
 	// And now and then a missile
@@ -638,7 +638,7 @@ void ships_story_spawn(uint8_t id, const char* label, const char* cls, uint8_t g
 	if (!s) s = &ships[SHIPS - 1];
 	new_ship(s, w);
 	set_class(s, class_named(cls));
-	s->role = s->cls == &_classes[THARGOID] ? ROLE_THARGOID : goal == GOAL_FIGHT ? ROLE_PIRATE : ROLE_TRADER;
+	s->role = s->cls == &_classes[HOUND] ? ROLE_HOUND : goal == GOAL_FIGHT ? ROLE_PIRATE : ROLE_TRADER;
 	s->hostile = false;
 	s->story = id;
 	s->goal = goal;
@@ -652,7 +652,7 @@ void ships_story_spawn(uint8_t id, const char* label, const char* cls, uint8_t g
 
 void ships_calm_aliens(void) {
 	for (uint32_t i = 0; i < SHIPS; ++i) {
-		if (ships[i].alive && (ships[i].role == ROLE_THARGOID || ships[i].role == ROLE_THARGON)) ships[i].hostile = false;
+		if (ships[i].alive && (ships[i].role == ROLE_HOUND || ships[i].role == ROLE_PUP)) ships[i].hostile = false;
 	}
 }
 
@@ -734,7 +734,7 @@ static void move_canisters(const ShipsWorld_t* w, ShipsEvents_t* ev) {
 
 void ships_move(const ShipsWorld_t* w, ShipsEvents_t* ev) {
 	++_frame;
-	// All of them, as Thargons can be past the traffic
+	// All of them, as Pups can be past the traffic
 	for (uint32_t i = 0; i < SHIPS; ++i) {
 		Ship_t* s = &ships[i];
 		if (!s->alive) {

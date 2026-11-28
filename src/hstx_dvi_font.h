@@ -82,7 +82,7 @@ static inline int hstx_dvi_font_has_extras(const hstx_dvi_font_t* f) {
 	return f->count >= HSTX_DVI_FONT_ASCII + HSTX_DVI_FONT_EXTRAS;
 }
 
-// The 8x8 font of font_inv.c, ASCII only
+// The 8x8 font of font_inv.c (unscii-8-thin), ASCII only
 extern const hstx_dvi_font_t hstx_dvi_font_8x8;
 // Terminus, 8x14, 8x16, 12x24 and 16x32, each if built
 #if HSTX_DVI_FONT_TERMINUS_8X14

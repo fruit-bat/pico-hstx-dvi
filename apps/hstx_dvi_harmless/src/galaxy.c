@@ -1,8 +1,9 @@
 // Copyright (c) 2024 fruit-bat.
 
-// The galaxies are made as in Ian Bell's Text Elite, which follows the
-// original game: three 16 bit numbers, the seed, are turned like a Fibonacci
-// sequence to give each system in turn, and twisted to give the next galaxy.
+// The galaxies are made from three 16 bit numbers, the seed, turned like a
+// Fibonacci sequence to give each system in turn, and twisted to give the next
+// galaxy: the way the original Elite made its galaxies, with our own seed and
+// syllables, so the systems are our own.
 
 #include "galaxy.h"
 #include <math.h>
@@ -14,11 +15,12 @@ typedef struct {
 	uint16_t w0, w1, w2;
 } Seed_t;
 
-// The seed of the first galaxy
-static const Seed_t _first = { 0x5A4A, 0x0248, 0xB753 };
+// The seed of the first galaxy, picked so that in every galaxy all but a few
+// systems can be reached from one another a jump at a time
+static const Seed_t _first = { 0xBB3B, 0x1DB2, 0x6DEC };
 
 // The pairs of letters the names are made of. A dot is left out.
-static const char _pairs[] = "..LEXEGEZACEBISOUSESARMAINDIREA.ERATENBERALAVETIEDORQUANTEISRION";
+static const char _pairs[] = "..ZOQAXUVIKETUYOMABUJEPONIGADUWESILOFARUKYXAORAXULENIZOKUMA.Y.O.";
 
 static void tweak(Seed_t* s) {
 	const uint16_t t = (uint16_t)(s->w0 + s->w1 + s->w2);
@@ -90,12 +92,12 @@ const char* const galaxy_government_names[8] = {
 };
 
 // ----------------------------------------------------------------------------
-// Who lives there, as in the BBC Micro version
+// Who lives there
 
-static const char* const _sizes[3] = { "Large", "Fierce", "Small" };
-static const char* const _colours[6] = { "Green", "Red", "Yellow", "Blue", "Black", "Harmless" };
-static const char* const _looks[6] = { "Slimy", "Bug-Eyed", "Horned", "Bony", "Fat", "Furry" };
-static const char* const _kinds[8] = { "Rodents", "Frogs", "Lizards", "Lobsters", "Birds", "Humanoids", "Felines", "Insects" };
+static const char* const _sizes[3] = { "Tiny", "Hulking", "Wiry" };
+static const char* const _colours[6] = { "Violet", "Amber", "Silver", "Teal", "Crimson", "Spotted" };
+static const char* const _looks[6] = { "Feathered", "Many-Legged", "Shelled", "Slithering", "Whiskered", "Glowing" };
+static const char* const _kinds[8] = { "Moles", "Newts", "Beetles", "Squids", "Owls", "Humanoids", "Canines", "Snails" };
 
 // Adds a word to a string of n bytes, with a space before it if needed
 static void add_word(char* out, size_t n, const char* w) {
@@ -121,71 +123,59 @@ void galaxy_species(const GalaxySystem_t* sys, char* out, size_t n) {
 }
 
 // ----------------------------------------------------------------------------
-// What the system is known for, as in Text Elite. A byte from 0x81 is one of
-// five choices from the table below, picked by a random number made from the
-// system's seed; 0xB0 is the name of the system, 0xB1 the name made into
-// "-ian", and 0xB2 a made-up name.
+// What the system is known for, a sentence made from the system's seed. A byte
+// from 0x81 is one of the five choices on that line of the table below, picked
+// at random; 0xB0 is the name of the system, 0xB1 the name made into "-ian",
+// and 0xB2 a made-up name.
 
 static const char* const _choices[][5] = {
-	/* 81 */ { "fabled", "notable", "well known", "famous", "noted" },
-	/* 82 */ { "very", "mildly", "most", "reasonably", "" },
-	/* 83 */ { "ancient", "\x95", "great", "vast", "pink" },
-	/* 84 */ { "\x9E \x9D plantations", "mountains", "\x9C", "\x94 forests", "oceans" },
-	/* 85 */ { "shyness", "silliness", "mating traditions", "loathing of \x86", "love for \x86" },
-	/* 86 */ { "food blenders", "tourists", "poetry", "discos", "\x8E" },
-	/* 87 */ { "talking tree", "crab", "bat", "lobst", "\xB2" },
-	/* 88 */ { "beset", "plagued", "ravaged", "cursed", "scourged" },
-	/* 89 */ { "\x96 civil war", "\x9B \x98 \x99s", "a \x9B disease", "\x96 earthquakes", "\x96 solar activity" },
-	/* 8A */ { "its \x83 \x84", "the \xB1 \x98 \x99", "its inhabitants' \x9A \x85", "\xA1", "its \x8D \x8E" },
-	/* 8B */ { "juice", "brandy", "water", "brew", "gargle blasters" },
-	/* 8C */ { "\xB2", "\xB1 \x99", "\xB1 \xB2", "\xB1 \x9B", "\x9B \xB2" },
-	/* 8D */ { "fabulous", "exotic", "hoopy", "unusual", "exciting" },
-	/* 8E */ { "cuisine", "night life", "casinos", "sit coms", " \xA1 " },
-	/* 8F */ { "\xB0", "The planet \xB0", "The world \xB0", "This planet", "This world" },
-	/* 90 */ { "n unremarkable", " boring", " dull", " tedious", " revolting" },
-	/* 91 */ { "planet", "world", "place", "little planet", "dump" },
-	/* 92 */ { "wasp", "moth", "grub", "ant", "\xB2" },
-	/* 93 */ { "poet", "arts graduate", "yak", "snail", "slug" },
-	/* 94 */ { "tropical", "dense", "rain", "impenetrable", "exuberant" },
-	/* 95 */ { "funny", "wierd", "unusual", "strange", "peculiar" },
-	/* 96 */ { "frequent", "occasional", "unpredictable", "dreadful", "deadly" },
-	/* 97 */ { "\x82 \x81 for \x8A", "\x82 \x81 for \x8A and \x8A", "\x88 by \x89", "\x82 \x81 for \x8A but \x88 by \x89", "a\x90 \x91" },
-	/* 98 */ { "\x9B", "mountain", "edible", "tree", "spotted" },
-	/* 99 */ { "\x9F", "\xA0", "\x87oid", "\x93", "\x92" },
-	/* 9A */ { "ancient", "exceptional", "eccentric", "ingrained", "\x95" },
-	/* 9B */ { "killer", "deadly", "evil", "lethal", "vicious" },
-	/* 9C */ { "parking meters", "dust clouds", "ice bergs", "rock formations", "volcanoes" },
-	/* 9D */ { "plant", "tulip", "banana", "corn", "\xB2weed" },
-	/* 9E */ { "\xB2", "\xB1 \xB2", "\xB1 \x9B", "inhabitant", "\xB1 \xB2" },
-	/* 9F */ { "shrew", "beast", "bison", "snake", "wolf" },
-	/* A0 */ { "leopard", "cat", "monkey", "goat", "fish" },
-	/* A1 */ { "\x8C \x8B", "\xB1 \x9F \xA2", "its \x8D \xA0 \xA2", "\xA3 \xA4", "\x8C \x8B" },
-	/* A2 */ { "meat", "cutlet", "steak", "burgers", "soup" },
-	/* A3 */ { "ice", "mud", "Zero-G", "vacuum", "\xB1 ultra" },
-	/* A4 */ { "hockey", "cricket", "karate", "polo", "tennis" },
+	/* 81 */ { "\x82 is \x83 for \x84.", "\x82 is \x83 for \x84 and \x84.", "\x82 is \x85 by \x86.",
+	           "\x82 is \x83 for \x84, if you can bear \x86.", "\x82 is a\x87 \x88." },
+	/* 82 */ { "\xB0", "\xB0", "Little \xB0", "The world of \xB0", "Old \xB0" },
+	/* 83 */ { "known", "admired", "talked about", "remembered", "celebrated" },
+	/* 84 */ { "its \x8A \x8B", "the \xB1 \x8C", "its \x8D", "\x8E", "its \x8F \x90" },
+	/* 85 */ { "pestered", "overrun", "haunted", "bothered", "menaced" },
+	/* 86 */ { "\x91 \x92", "packs of \x93 hounds", "\x91 dust storms", "a plague of \x94", "\x91 moonquakes" },
+	/* 87 */ { "n ordinary", " sleepy", " grey", " forgettable", " soggy" },
+	/* 88 */ { "rock", "world", "backwater", "planet", "lump" },
+	/* 89 */ { "", "", "", "", "" }, // not used
+	/* 8A */ { "glowing", "singing", "floating", "purple", "ancient" },
+	/* 8B */ { "moss meadows", "crystal caves", "\x95 forests", "tar lakes", "sky whales" },
+	/* 8C */ { "\x96 \x97", "\xB2", "\x96 \xB2", "tree \x97", "giant \x97" },
+	/* 8D */ { "nap festivals", "string theory", "hissing contests", "knitting circles", "\x98 opera" },
+	/* 8E */ { "\xB1 \x99", "\x9A \x99", "\xB2 \x99", "fried \x97", "\xB1 \x9A tea" },
+	/* 8F */ { "strange", "fragrant", "noisy", "famous", "dreadful" },
+	/* 90 */ { "poetry", "music", "pottery", "dancing", "comedy" },
+	/* 91 */ { "endless", "sudden", "howling", "freezing", "terrible" },
+	/* 92 */ { "hailstorms", "floods", "eclipses", "volcanoes", "fogs" },
+	/* 93 */ { "feral", "wild", "yapping", "space", "stray" },
+	/* 94 */ { "fleas", "\x97s", "\xB2 mites", "comets", "tax inspectors" },
+	/* 95 */ { "fungus", "wire", "glass", "bone", "cloud" },
+	/* 96 */ { "spotted", "burrowing", "talking", "winged", "fluffy" },
+	/* 97 */ { "beetle", "newt", "yak", "squid", "mole" },
+	/* 98 */ { "zero-G", "underwater", "\xB1", "silent", "very loud" },
+	/* 99 */ { "pie", "jelly", "stew", "fritters", "cake" },
+	/* 9A */ { "mouse", "fish", "cheese", "pepper", "vinegar" },
 };
+#define CHOICES (sizeof(_choices) / sizeof(_choices[0]))
 
 // The pairs of letters the made-up names are made of
-static const char _name_pairs[] = "ABOUSEITILETSTONLONUTHNOALLEXEGEZACEBISOUSESARMAINDIREA.ERATENBERALAVETIEDORQUANTEISRION";
+static const char _name_pairs[] = "ZOQAXUVIKETUYOMABUJEPONIGADUWESILOFARUKYXAORAXULENIZOKUMAYOSHEL";
 
 typedef struct {
-	uint8_t a, b, c, d;
+	uint32_t state;
 	char* out;
 	size_t n, len;
 } Soup_t;
 
+// A xorshift random number, 0 to 255
 static uint32_t soup_random(Soup_t* r) {
-	uint32_t x = (r->a * 2) & 0xff;
-	uint32_t a = x + r->c;
-	if (r->a > 127) ++a;
-	r->a = a & 0xff;
-	r->c = (uint8_t)x;
-	a >>= 8;
-	x = r->b;
-	a = (a + x + r->d) & 0xff;
-	r->b = (uint8_t)a;
-	r->d = (uint8_t)x;
-	return a;
+	uint32_t x = r->state;
+	x ^= x << 13;
+	x ^= x >> 17;
+	x ^= x << 5;
+	r->state = x;
+	return x >> 24;
 }
 
 static void soup_char(Soup_t* r, char c) {
@@ -205,16 +195,15 @@ static void soup(Soup_t* r, const GalaxySystem_t* sys, const char* source) {
 		if (c < 0x80) {
 			soup_char(r, (char)c);
 		}
-		else if (c <= 0xA4) {
-			const uint32_t k = soup_random(r);
-			soup(r, sys, _choices[c - 0x81][(k >= 0x33) + (k >= 0x66) + (k >= 0x99) + (k >= 0xCC)]);
+		else if (c >= 0x81 && c < 0x81 + CHOICES) {
+			soup(r, sys, _choices[c - 0x81][soup_random(r) % 5]);
 		}
 		else if (c == 0xB0 || c == 0xB1) {
 			const char* name = sys->name;
 			soup_char(r, name[0]);
 			for (uint32_t i = 1; name[i]; ++i) {
-				// "-ian" takes the place of a last E or I
-				if (c == 0xB1 && !name[i + 1] && (name[i] == 'E' || name[i] == 'I')) continue;
+				// "-ian" takes the place of a last vowel
+				if (c == 0xB1 && !name[i + 1] && strchr("AEIOUY", name[i])) continue;
 				soup_char(r, lower(name[i]));
 			}
 			if (c == 0xB1) {
@@ -224,9 +213,9 @@ static void soup(Soup_t* r, const GalaxySystem_t* sys, const char* source) {
 			}
 		}
 		else if (c == 0xB2) {
-			const uint32_t len = soup_random(r) & 3;
-			for (uint32_t i = 0; i <= len; ++i) {
-				const uint32_t x = soup_random(r) & 0x3e;
+			const uint32_t len = 1 + soup_random(r) % 3;
+			for (uint32_t i = 0; i < len; ++i) {
+				const uint32_t x = 2 * (soup_random(r) % 32);
 				soup_char(r, i ? lower(_name_pairs[x]) : _name_pairs[x]);
 				soup_char(r, lower(_name_pairs[x + 1]));
 			}
@@ -237,10 +226,8 @@ static void soup(Soup_t* r, const GalaxySystem_t* sys, const char* source) {
 void galaxy_description(const GalaxySystem_t* sys, char* out, size_t n) {
 	if (!n) return;
 	out[0] = 0;
-	Soup_t r = {
-		(uint8_t)(sys->seed[1] & 0xff), (uint8_t)(sys->seed[1] >> 8),
-		(uint8_t)(sys->seed[2] & 0xff), (uint8_t)(sys->seed[2] >> 8),
-		out, n, 0
-	};
-	soup(&r, sys, "\x8F is \x97.");
+	Soup_t r = { ((uint32_t)sys->seed[1] << 16 | sys->seed[2]) | 1, out, n, 0 };
+	// Stir it a little, as close seeds start alike
+	for (uint32_t i = 0; i < 4; ++i) soup_random(&r);
+	soup(&r, sys, "\x81");
 }

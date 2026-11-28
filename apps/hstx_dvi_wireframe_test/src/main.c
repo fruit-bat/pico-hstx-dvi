@@ -1023,8 +1023,8 @@ static void draw_hud(Style_e style, uint32_t frame, bool sights) {
 // ----------------------------------------------------------------------------
 // The charts of the galaxy, as in the original game
 
-// The galaxy shown, and the system we are at in it, Lave in the first
-#define HOME 7
+// The galaxy shown, and the system we are at in it, Vikexa in the first
+#define HOME 61
 static GalaxySystem_t _galaxy[GALAXY_SYSTEMS];
 static uint32_t _galaxy_shown = GALAXIES;
 // The systems from the top of the chart down
@@ -1314,7 +1314,7 @@ static void draw_system(const GalaxySystem_t* sys, Style_e style, uint32_t frame
 	const float t = (float)frame / 60.0f;
 
 	// The planet, as big on the screen as it is in km
-	const float z = model_coriolis.radius * SYSTEM_DEPTH;
+	const float z = model_spool.radius * SYSTEM_DEPTH;
 	const float r_px = 18.0f + 26.0f * (float)(sys->radius - 2816) / 4096.0f;
 	const float r = r_px * z / FOCAL;
 	const Vec3_t centre = { (SYSTEM_X - CENTRE_X) * z / FOCAL, (CENTRE_Y - SYSTEM_Y) * z / FOCAL, z };
@@ -1322,13 +1322,13 @@ static void draw_system(const GalaxySystem_t* sys, Style_e style, uint32_t frame
 	// The station, going round in a ring leaning towards us
 	const float a = t * 0.5f;
 	Object_t station = {
-		.model = &model_coriolis,
+		.model = &model_spool,
 		.pos = { centre.x + ORBIT * r * cosf(a), centre.y + 0.3f * ORBIT * r * sinf(a), centre.z + ORBIT * r * sinf(a) },
 		.yaw = 0.3f * sinf(t * 0.2f),
 		.pitch = 0.2f,
 		.roll = t * 0.6f,
 	};
-	for (uint32_t c = 0; c < 3; ++c) station.rgb[c] = model_coriolis.rgb[c];
+	for (uint32_t c = 0; c < 3; ++c) station.rgb[c] = model_spool.rgb[c];
 	const bool in_front = station.pos.z < centre.z;
 	if (in_front) draw_object(&station, style);
 
@@ -1759,7 +1759,7 @@ int main(void)
 	app_led_on();
 
 	game_pallet_init();
-	_objects[OBJ_STATION].model = &model_coriolis;
+	_objects[OBJ_STATION].model = &model_spool;
 	for (uint32_t i = 0; i < MODEL_SHIP_COUNT; ++i) _objects[OBJ_SHIP + i].model = model_ships[i];
 	for (uint32_t i = 0; i < 2; ++i) _objects[OBJ_MISSILE + i].model = &model_missile;
 	for (uint32_t i = 0; i < OBJECTS; ++i) {

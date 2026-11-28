@@ -1,4 +1,6 @@
 # pico-hstx-dvi
+[![build](https://github.com/fruit-bat/pico-hstx-dvi/actions/workflows/build.yml/badge.svg)](https://github.com/fruit-bat/pico-hstx-dvi/actions/workflows/build.yml)
+
 Just messing with HSTX
 
 Examples for RGB332 and RGB565
@@ -49,7 +51,7 @@ Each app has a README saying what it shows, what it needs and how to use it:
 | [`hstx_dvi_riftrunner`](apps/hstx_dvi_riftrunner/README.md) | Rift Runner, a side scrolling shooter through caverns and a city to a warship, with big, bold sprites |
 | [`hstx_dvi_wildwood`](apps/hstx_dvi_wildwood/README.md) | Wildwood, a flip screen maze adventure |
 | [`hstx_dvi_manor`](apps/hstx_dvi_manor/README.md) | Moonlit Manor, a scrolling platform game in a haunted house |
-| [`hstx_dvi_wireframe_test`](apps/hstx_dvi_wireframe_test/README.md) | Elite's ships in 3D, wireframe and filled, round a space station |
+| [`hstx_dvi_wireframe_test`](apps/hstx_dvi_wireframe_test/README.md) | Harmless's ships (cats, and the dogs) in 3D, wireframe and filled, round a space station |
 | [`hstx_dvi_harmless`](apps/hstx_dvi_harmless/README.md) | Harmless, a space trading and combat game in the style of Elite |
 
 ## Terminal fonts
@@ -104,9 +106,22 @@ another screen of cells in RAM (19 KB at 640x480), so is only there if asked for
 From code, `hstx_dvi_vt_set_font()` and `hstx_dvi_vt_set_font_auto()` (in `src/hstx_dvi_vt.h`) change the
 font at any time, resizing the terminal to suit.
 
-The bigger fonts are Terminus, by Dimitar Zhekov, under the SIL Open Font License 1.1, and the IBM PC's
+The 8x8 font is Viznut's unscii-8-thin, in the public domain, made into C by
+[`tools/hex2font8x8.py`](tools/hex2font8x8.py). The bigger fonts are Terminus, by Dimitar Zhekov, under the SIL Open Font License 1.1, and the IBM PC's
 VGA font, both from the Linux console fonts. [`tools/psf2c.py`](tools/psf2c.py) turns such fonts into C
 (see the top of `src/hstx_dvi_fonts.c` for how they were made), with the 128 extra glyphs for character
 codes 128 to 255, drawing the few simple shapes (half blocks, the diamond, scan lines) a font lacks. A
 font can be up to 16 pixels wide and 32 tall, and its width times its scale has to be a multiple of 4.
 
+
+## Prebuilt UF2s
+
+Every push to `main` is built by [GitHub Actions](.github/workflows/build.yml) for the Pico 2, with the
+default options. The UF2s for all the apps are kept with each run, under *Artifacts* on its page in the
+[Actions tab](https://github.com/fruit-bat/pico-hstx-dvi/actions), and a tag such as `v1.0` makes a
+release with them.
+
+## Licence and credits
+
+MIT, see [LICENSE](LICENSE). Some parts come from others and keep their own licences: they, and the
+people to thank, are in [CREDITS.md](CREDITS.md).

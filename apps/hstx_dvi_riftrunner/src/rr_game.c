@@ -304,6 +304,7 @@ static void update_phase(uint32_t frame) {
 	rr_player_set_burning(_phase == RR_PHASE_FLY);
 }
 
+
 // Silent, if so set, until a player takes the demo over or it ends
 static void demo_volume(void) {
 	if (rr_settings_demo_silent()) game_seq_volume(0, 0);
@@ -343,6 +344,7 @@ static bool game_run(const bool demo) {
 			if (pressed & RR_INP_BIT_START) {
 				game_sound_hold(RR_SFX_CHARGE, false);
 				// Heard while choosing, even if the demo is silent
+				game_seq_sounds_cut();
 				game_seq_volume(RR_VOLUME, RR_VOLUME);
 				rr_settings_run(paused_back);
 				demo_volume();
@@ -410,6 +412,7 @@ bool rr_game_demo(void) {
 	rr_music_landed();
 	// Back to the title's tune, the demo's stopped while still silent
 	game_music_stop(0);
+	game_seq_sounds_cut();
 	game_seq_volume(RR_VOLUME, RR_VOLUME);
 	if (!taken_over) game_music_play(RR_TUNE_TITLE);
 	rr_hud_set_score(score);

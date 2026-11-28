@@ -98,11 +98,11 @@ typedef struct {
 } StorySave_t;
 
 // What the stories remember that the game looks at
-#define STORY_FLAG_THARGOID_FRIEND 0x01 // Thargoids leave us be in witchspace
+#define STORY_FLAG_HOUND_FRIEND 0x01 // Hounds leave us be in witchspace
 #define STORY_FLAG_PIRATE_FRIEND   0x02 // pirates leave us be
 #define STORY_FLAG_CAT             0x04 // the ginger kitten stayed
 #define STORY_FLAG_MEDAL           0x08
-#define STORY_FLAG_SOLD_THARGOID   0x10
+#define STORY_FLAG_SOLD_HOUND   0x10
 #define STORY_FLAG_CAPTAIN_FRIEND  0x20 // the cursed trader, cured
 
 // A page to show, with the lines filled in
@@ -203,7 +203,7 @@ typedef enum {
 	GOAL_RACE,      // flies from the station to the planet
 	GOAL_DRIFT,     // disabled already, drifting
 	GOAL_FOLLOW,    // keeps near us
-	GOAL_WEAVE      // goes about weaving oddly, as a Thargon does
+	GOAL_WEAVE      // goes about weaving oddly, as a Pup does
 } StoryGoal_e;
 typedef struct {
 	const char* label;  // the name the targeting computer shows

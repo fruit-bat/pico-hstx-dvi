@@ -1,9 +1,10 @@
 // Copyright (c) 2024 fruit-bat.
 
-// See el_trade.h. The goods and how their prices and quantities are made
-// are as in Text Elite: each has a base price and quantity, moved by the
-// system's economy through its gradient, and by a random number on arrival
-// through its mask.
+// See el_trade.h. Each of the goods has a base price and quantity, moved by
+// the system's economy through its gradient, and by a random number on
+// arrival through its mask, the way Elite made its prices, with our own goods
+// and numbers. A base quantity from 0x80 wraps round, so those goods are only
+// found where the economy pushes the quantity back over 0xFF.
 
 #include "el_trade.h"
 #include "el_companion.h"
@@ -34,23 +35,23 @@ typedef struct {
 } Good_t;
 
 static const Good_t _goods[GOODS] = {
-	{ 0x13, -0x02, 0x06, 0x01, UNIT_T,  "Food" },
-	{ 0x14, -0x01, 0x0A, 0x03, UNIT_T,  "Textiles" },
-	{ 0x41, -0x03, 0x02, 0x07, UNIT_T,  "Radioactives" },
-	{ 0x28, -0x05, 0xE2, 0x1F, UNIT_T,  "Slaves" },
-	{ 0x53, -0x05, 0xFB, 0x0F, UNIT_T,  "Liquor/Wines" },
-	{ 0xC4,  0x08, 0x36, 0x03, UNIT_T,  "Luxuries" },
-	{ 0xEB,  0x1D, 0x08, 0x78, UNIT_T,  "Narcotics" },
-	{ 0x9A,  0x0E, 0x38, 0x03, UNIT_T,  "Computers" },
-	{ 0x75,  0x06, 0x28, 0x07, UNIT_T,  "Machinery" },
-	{ 0x4E,  0x01, 0x11, 0x1F, UNIT_T,  "Alloys" },
-	{ 0x7C,  0x0D, 0x1D, 0x07, UNIT_T,  "Firearms" },
-	{ 0xB0, -0x09, 0xDC, 0x3F, UNIT_T,  "Furs" },
-	{ 0x20, -0x01, 0x35, 0x03, UNIT_T,  "Minerals" },
-	{ 0x61, -0x01, 0x42, 0x07, UNIT_KG, "Gold" },
-	{ 0xAB, -0x02, 0x37, 0x1F, UNIT_KG, "Platinum" },
-	{ 0x2D, -0x01, 0xFA, 0x0F, UNIT_G,  "Gem-Stones" },
-	{ 0x35,  0x0F, 0xC0, 0x07, UNIT_T,  "Alien Items" },
+	{ 0x15, -0x02, 0x07, 0x03, UNIT_T,  "Food" },
+	{ 0x17, -0x01, 0x09, 0x03, UNIT_T,  "Textiles" },
+	{ 0x3D, -0x03, 0x03, 0x07, UNIT_T,  "Radioactives" },
+	{ 0x2C, -0x05, 0xE0, 0x1F, UNIT_T,  "Robots" },
+	{ 0x4F, -0x05, 0xF9, 0x0F, UNIT_T,  "Cream" },
+	{ 0xBE,  0x07, 0x33, 0x07, UNIT_T,  "Luxuries" },
+	{ 0xE6,  0x1B, 0x0A, 0x78, UNIT_T,  "Catnip" },
+	{ 0x94,  0x0D, 0x36, 0x07, UNIT_T,  "Computers" },
+	{ 0x70,  0x06, 0x2A, 0x07, UNIT_T,  "Machinery" },
+	{ 0x4A,  0x02, 0x13, 0x1F, UNIT_T,  "Alloys" },
+	{ 0x78,  0x0C, 0x1B, 0x07, UNIT_T,  "Firearms" },
+	{ 0xAA, -0x08, 0xD8, 0x3F, UNIT_T,  "Furs" },
+	{ 0x1E, -0x01, 0x38, 0x03, UNIT_T,  "Minerals" },
+	{ 0x5D, -0x01, 0x40, 0x07, UNIT_KG, "Gold" },
+	{ 0xA6, -0x02, 0x35, 0x1F, UNIT_KG, "Platinum" },
+	{ 0x30, -0x01, 0xF8, 0x0F, UNIT_G,  "Gem-Stones" },
+	{ 0x38,  0x0E, 0xC0, 0x07, UNIT_T,  "Alien Items" },
 };
 
 static const char* const _unit_names[] = { "t", "kg", "g" };
@@ -93,37 +94,36 @@ typedef struct {
 
 static const Equip_t _equipment[EQUIPMENT] = {
 	{ "Fuel", 2, 1, LASER_NONE },
-	{ "Missile", 300, 1, LASER_NONE },
-	// Not in the original: room for a companion, from the hold
+	{ "Missile", 280, 1, LASER_NONE },
+	// Room for a companion, from the hold
 	{ "Passenger Cabin", 1000, 1, LASER_NONE },
-	{ "Large Cargo Bay", 4000, 2, LASER_NONE },
-	{ "E.C.M. System", 6000, 3, LASER_NONE },
-	{ "Pulse Laser", 4000, 4, LASER_PULSE },
-	{ "Beam Laser", 10000, 5, LASER_BEAM },
-	{ "Fuel Scoops", 5250, 6, LASER_NONE },
-	{ "Escape Pod", 10000, 6, LASER_NONE },
-	{ "Energy Bomb", 9000, 7, LASER_NONE },
-	// Not in the original
+	{ "Large Cargo Bay", 3800, 2, LASER_NONE },
+	{ "E.C.M. System", 5500, 3, LASER_NONE },
+	{ "Pulse Laser", 3500, 3, LASER_PULSE },
+	{ "Beam Laser", 9500, 5, LASER_BEAM },
+	{ "Fuel Scoops", 5000, 6, LASER_NONE },
+	{ "Escape Pod", 9000, 5, LASER_NONE },
+	{ "Energy Bomb", 8500, 7, LASER_NONE },
 	{ "Targeting Computer", 20000, 8, LASER_NONE },
-	{ "Docking Computer", 15000, 9, LASER_NONE },
-	{ "Galactic Hyperdrive", 50000, 10, LASER_NONE },
-	{ "Military Laser", 60000, 10, LASER_MILITARY },
+	{ "Docking Computer", 14000, 9, LASER_NONE },
+	{ "Galactic Hyperdrive", 45000, 10, LASER_NONE },
+	{ "Military Laser", 55000, 11, LASER_MILITARY },
 };
 
 // The ships for sale, ours first, as a new commander and old saves have it.
 // Faster ships turn better but carry less; the big traders are slow and tough.
 static const Hull_t _hulls[] = {
-	{ "COBRA MK III",   25000,  1, 1.00f, 1.00f, 1.0f,  20, 15, 4 },
-	{ "ADDER",           8000,  1, 0.85f, 1.15f, 0.6f,   6,  4, 2 },
-	{ "COBRA MK I",     12000,  2, 0.90f, 1.05f, 0.7f,  10,  6, 2 },
-	{ "KRAIT",          20000,  3, 1.05f, 1.20f, 0.8f,   4,  4, 2 },
-	{ "MAMBA",          35000,  5, 1.10f, 1.15f, 0.9f,   6,  4, 3 },
-	{ "MORAY",          40000,  6, 0.90f, 0.95f, 1.2f,  14,  8, 3 },
-	{ "PYTHON",         80000,  7, 0.70f, 0.65f, 1.6f,  60, 30, 4 },
-	{ "BOA",           120000,  8, 0.65f, 0.60f, 1.8f,  75, 30, 4 },
-	{ "ASP MK II",     150000,  9, 1.25f, 1.10f, 1.4f,   8,  6, 4 },
-	{ "FER-DE-LANCE",  180000, 10, 1.15f, 1.10f, 1.5f,  12,  8, 4 },
-	{ "ANACONDA",      300000, 11, 0.55f, 0.45f, 2.5f, 120, 60, 4 },
+	{ "WILDCAT",   25000,  1, 1.00f, 1.00f, 1.0f,  20, 15, 4 },
+	{ "TABBY",           8000,  1, 0.85f, 1.15f, 0.6f,   6,  4, 2 },
+	{ "MANX",     12000,  2, 0.90f, 1.05f, 0.7f,  10,  6, 2 },
+	{ "SERVAL",          20000,  3, 1.05f, 1.20f, 0.8f,   4,  4, 2 },
+	{ "OCELOT",          35000,  5, 1.10f, 1.15f, 0.9f,   6,  4, 3 },
+	{ "SIAMESE",          40000,  6, 0.90f, 0.95f, 1.2f,  14,  8, 3 },
+	{ "RAGDOLL",         80000,  7, 0.70f, 0.65f, 1.6f,  60, 30, 4 },
+	{ "PERSIAN",           120000,  8, 0.65f, 0.60f, 1.8f,  75, 30, 4 },
+	{ "LYNX",     150000,  9, 1.25f, 1.10f, 1.4f,   8,  6, 4 },
+	{ "CARACAL",  180000, 10, 1.15f, 1.10f, 1.5f,  12,  8, 4 },
+	{ "SABRETOOTH",      300000, 11, 0.55f, 0.45f, 2.5f, 120, 60, 4 },
 };
 #define HULLS (sizeof(_hulls) / sizeof(_hulls[0]))
 // What MAX EQUIP gives, in tenths of a credit

@@ -386,7 +386,7 @@ static void planet_matrix(float m[3][3], float spin) {
 }
 
 const WireModel_t* chart_station_model(const GalaxySystem_t* sys) {
-	return sys->tech >= DODO_TECH ? &model_dodo : &model_coriolis;
+	return sys->tech >= DODO_TECH ? &model_yarn : &model_spool;
 }
 
 static void draw_system(const GalaxySystem_t* sys, Style_e style, uint32_t frame) {

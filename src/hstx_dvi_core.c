@@ -1,3 +1,6 @@
+// Based on pico-examples' hstx/dvi_out_hstx_encoder,
+// Copyright (c) 2024 Raspberry Pi (Trading) Ltd., BSD 3-Clause (see CREDITS.md).
+
 // Generate DVI output using the command expander and TMDS encoder in HSTX.
 
 // This example requires an external digital video connector connected to
