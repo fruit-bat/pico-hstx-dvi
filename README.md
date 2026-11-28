@@ -119,7 +119,9 @@ font can be up to 16 pixels wide and 32 tall, and its width times its scale has 
 Every push to `main` is built by [GitHub Actions](.github/workflows/build.yml) for the Pico 2, with the
 default options. The UF2s for all the apps are kept with each run, under *Artifacts* on its page in the
 [Actions tab](https://github.com/fruit-bat/pico-hstx-dvi/actions), and a tag such as `v1.0` makes a
-release with them.
+release with them. Harmless is also built with its options: `hstx_dvi_harmless_sdcard.uf2` saves
+commanders on an SD card, `hstx_dvi_harmless_usbkbd.uf2` reads a USB keyboard, and
+`hstx_dvi_harmless_sdcard_usbkbd.uf2` does both (see [its README](apps/hstx_dvi_harmless/README.md)).
 
 ## Licence and credits
 

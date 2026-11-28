@@ -205,6 +205,19 @@ A and B are a NES pad's. On a SNES pad, B (bottom) is A, fire, and Y (left) is B
 A NES or SNES pad works, unless built with `GAME_NESPAD` off, and built with `GAME_BUTTONS` on, buttons on
 GPIOs 4 to 11, each to ground, in the order left, right, up, down, A, B, select and start.
 
+## Prebuilt
+
+GitHub Actions builds four UF2s of Harmless (see [Prebuilt UF2s](../../README.md#prebuilt-uf2s)):
+`hstx_dvi_harmless.uf2` with the default options, `hstx_dvi_harmless_sdcard.uf2` with `HARMLESS_SDCARD`,
+`hstx_dvi_harmless_usbkbd.uf2` with `GAME_USBKBD`, and `hstx_dvi_harmless_sdcard_usbkbd.uf2` with both.
+To build one yourself, give the options to cmake in a build directory of its own, as they apply to
+every app built there:
+
+```
+cmake -S apps -B build_harmless_sd -DPICO_BOARD=pico2 -DHARMLESS_SDCARD=ON -DGAME_USBKBD=ON
+cmake --build build_harmless_sd --target hstx_dvi_harmless
+```
+
 ## A keyboard
 
 A keyboard works alongside the pad, with the keys of BBC Elite, built with either or both of:

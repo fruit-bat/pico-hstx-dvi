@@ -12,8 +12,12 @@
 #   pimoroni-pico/   the SD card and FatFs drivers
 #   pico-sdk/, pico-extras/
 #
-# The options left off by default (GAME_PS2KBD, GAME_USBKBD) need other
-# libraries, so aren't built here.
+#   pico-hid-host/   the USB keyboard, for the Harmless variants
+#
+# Harmless is also built with its options in a build of its own each (the
+# options are the whole build's), as hstx_dvi_harmless_sdcard.uf2,
+# hstx_dvi_harmless_usbkbd.uf2 and hstx_dvi_harmless_sdcard_usbkbd.uf2.
+# GAME_PS2KBD isn't built, as it doesn't work on hardware yet.
 
 name: build
 
@@ -56,6 +60,12 @@ jobs:
         with:
           repository: fruit-bat/pico-nespad
           path: pico-nespad
+
+      - name: Check out pico-hid-host
+        uses: actions/checkout@v4
+        with:
+          repository: fruit-bat/pico-hid-host
+          path: pico-hid-host
 
       - name: Check out CPM-Emulator
         uses: actions/checkout@v4
@@ -112,10 +122,27 @@ jobs:
       - name: Build
         run: cmake --build build --parallel
 
+      # Each its own build directory, building just Harmless
+      - name: Build the Harmless variants
+        run: |
+          variant() {
+            cmake -S pico-hstx-dvi/apps -B build_$1 -G Ninja \
+              -DPICO_BOARD=${{ matrix.board }} \
+              -DPICO_SDK_PATH=$GITHUB_WORKSPACE/pico-sdk \
+              -DPICO_EXTRAS_PATH=$GITHUB_WORKSPACE/pico-extras "${@:2}"
+            cmake --build build_$1 --parallel --target hstx_dvi_harmless
+          }
+          variant sdcard -DHARMLESS_SDCARD=ON
+          variant usbkbd -DGAME_USBKBD=ON
+          variant sdcard_usbkbd -DHARMLESS_SDCARD=ON -DGAME_USBKBD=ON
+
       - name: Gather the UF2s
         run: |
           mkdir -p uf2
           find build -name 'hstx_dvi_*.uf2' -exec cp {} uf2/ \;
+          for v in sdcard usbkbd sdcard_usbkbd; do
+            cp build_$v/hstx_dvi_harmless/hstx_dvi_harmless.uf2 uf2/hstx_dvi_harmless_$v.uf2
+          done
           cp pico-hstx-dvi/LICENSE pico-hstx-dvi/CREDITS.md uf2/
           ls -l uf2
 
