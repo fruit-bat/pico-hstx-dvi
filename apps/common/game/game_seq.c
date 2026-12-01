@@ -291,6 +291,10 @@ void game_seq_tune_stop(uint32_t fade) {
 	UNLOCK();
 }
 
+bool game_seq_tune_playing(void) {
+	return _tune != NULL || _next != NULL;
+}
+
 void game_seq_volume(uint8_t music, uint8_t sounds) {
 	LOCK();
 	_music = music;
